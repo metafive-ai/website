@@ -1,6 +1,6 @@
 # metafive.ai — site web
 
-Site vitrine statique, une page, en français (`/`) et en anglais (`/en/`). Hébergé sur Cloudflare Pages.
+Site vitrine statique en français (`/`) et en anglais (`/en/`). Hébergé sur Cloudflare Pages.
 
 ## Structure
 
@@ -9,7 +9,7 @@ Site vitrine statique, une page, en français (`/`) et en anglais (`/en/`). Héb
 | `src/content.py` | **Tout le texte du site** (FR et EN), liens, liste des vidéos YouTube, textes de la page du calculateur |
 | `src/courses.py` | Catalogue des formations (FR et EN) ; `PAGES` en fin de fichier donne l'adresse et le titre de recherche de chaque cours |
 | `src/school.py` | Cours en écoles et universités |
-| `src/build.py` | Génère `dist/` (24 pages, sitemap, `llms.txt`, données structurées schema.org) |
+| `src/build.py` | Génère `dist/` (28 pages, sitemap, `llms.txt`, données structurées schema.org) |
 | `src/assets/` | CSS, JS (calculateur de la chaîne SLA → SLO → OLA, lecteur YouTube), polices IBM Plex Sans auto-hébergées, images |
 | `src/static/` | Fichiers copiés tels quels : favicon, robots.txt, `_headers` (en-têtes de sécurité Cloudflare), 404 |
 | `dist/` | Site généré, publié par Cloudflare Pages |
@@ -18,7 +18,9 @@ Site vitrine statique, une page, en français (`/`) et en anglais (`/en/`). Héb
 
 | FR | EN | Contenu |
 |---|---|---|
-| `/` | `/en/` | Accueil : leadership, conseil, formation, lab, références |
+| `/` | `/en/` | Accueil : trois portes (leadership, conseil, formation), références, à propos. Un petit script renvoie les anciennes ancres (`/#conseil`, `/#niveaux`, `/#formation`…) vers leur nouvelle page |
+| `/leadership/` | `/en/leadership/` | Leadership technologique : postes visés, parcours, ce que j'apporte |
+| `/conseil/` | `/en/consulting/` | Conseil : contexte stratégique, architecture, méthode, chaîne des niveaux de service, automatisation IA |
 | `/niveaux-de-service/` | `/en/service-levels/` | Calculateur SLA, SLO, OLA et budget d'erreur, avec les cinq formules |
 | `/formations/` | `/en/training/` | Format, catalogue (une carte par cours), parcours, cours en écoles |
 | `/formations/<cours>/` | `/en/training/<course>/` | Une page par cours (9 par langue) |

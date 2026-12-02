@@ -679,3 +679,8 @@ nav.crumb span { color: var(--steel); }
 #ia .guard { border-top-color: var(--line); }
 #ia .guard li { color: var(--body); }
 #ia .guard li::before { background: var(--signal); }
+
+/* ===================== 2026-12: leadership and consulting on their own pages ===================== */
+.section--first { padding-top: clamp(2.5rem, 6vw, 5rem); }
+.section-head h1, .chapter h1 { font-size: var(--step-4); letter-spacing: -0.03em; }
+.chapter h1 { color: var(--ink); }
