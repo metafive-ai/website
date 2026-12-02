@@ -42,7 +42,6 @@ FR = dict(
     nav=[('#leadership', 'Leadership'),
      ('#conseil', 'Conseil'),
      ('/formations/', 'Formations'),
-     ('#trading', 'Trading IA'),
      ('#references', 'Références'),
      ('#apropos', 'À propos')],
     train_cta='Voir le catalogue détaillé',
@@ -52,8 +51,7 @@ FR = dict(
     lab_label='Laboratoire',
     hero_h1='Diriger, concevoir et fiabiliser des plateformes critiques.',
     hero_p=('Trente ans de leadership technologique en Tunisie, au Qatar, aux Émirats arabes unis, en Allemagne et en '
-     'France. Je travaille de quatre façons : à la direction technique, en conseil, en formation, et dans mon '
-     "laboratoire d'IA appliquée au trading quantitatif."),
+     'France. Je travaille de trois façons : à la direction technique, en conseil et en formation.'),
     hero_cta2='Voir le parcours',
     sig='Mohamed Ben Lakhoua · Architecte Infrastructure & Cloud · 30 ans de plateformes critiques',
     panel_title="La chaîne d'engagement, calculée",
@@ -298,17 +296,14 @@ FR = dict(
     lvl_p=("Un exemple concret de la méthode. Un SLA n'est opposable que s'il repose sur des OLA et des UC tenables, "
      'eux-mêmes adossés à des mesures fiables. Choisissez une disponibilité : toute la chaîne se recalcule.'),
     arch_h3="L'architecture de la chaîne",
-    doors_label='Quatre façons de travailler ensemble',
+    doors_label='Trois façons de travailler ensemble',
     doors=[('#leadership',
       'Leadership',
       'Pour un poste de CTO, VP ou Director : parcours, résultats, style de direction.'),
      ('#conseil',
       'Conseil',
       'Contexte stratégique, architecture cloud et niveaux de service, du diagnostic à la gouvernance.'),
-     ('/formations/', 'Formation', 'Les sujets 2026 : IA agentique, AI Act, DORA, NIS2, CRA, FinOps, SLO.'),
-     ('#trading',
-      'IA & trading quantitatif',
-      "Un laboratoire de gouvernance d'agents IA sur un système où chaque erreur se mesure.")],
+     ('/formations/', 'Formation', 'Les sujets 2026 : IA agentique, AI Act, DORA, NIS2, CRA, FinOps, SLO.')],
     lead_h2='Leadership technologique',
     lead_p=('Pour un poste de CTO, de VP Engineering ou Platform, ou de Director Infrastructure & Cloud : trente ans à '
      'construire, diriger et faire tenir des plateformes critiques, avec des équipes réparties sur plusieurs '
@@ -450,7 +445,6 @@ EN = dict(
     nav=[('#leadership', 'Leadership'),
      ('#conseil', 'Consulting'),
      ('/en/training/', 'Training'),
-     ('#trading', 'AI trading'),
      ('#references', 'References'),
      ('#apropos', 'About')],
     train_cta='See the detailed catalogue',
@@ -460,8 +454,7 @@ EN = dict(
     lab_label='Lab',
     hero_h1='Leading, designing and hardening critical platforms.',
     hero_p=('Thirty years of technology leadership in Tunisia, Qatar, the United Arab Emirates, Germany and France. I '
-     'work in four ways: in technology leadership roles, as a consultant, as a trainer, and in my lab applying '
-     'AI to quantitative trading.'),
+     'work in three ways: in technology leadership roles, as a consultant and as a trainer.'),
     hero_cta2='See my track record',
     sig='Mohamed Ben Lakhoua · Infrastructure & Cloud Architect · 30 years of critical platforms',
     panel_title='The commitment chain, calculated',
@@ -690,15 +683,12 @@ EN = dict(
     lvl_p=('A concrete example of the method. An SLA is only enforceable when it rests on achievable OLAs and UCs, '
      'themselves backed by reliable measurement. Pick an availability: the whole chain recalculates.'),
     arch_h3='The architecture of the chain',
-    doors_label='Four ways to work together',
+    doors_label='Three ways to work together',
     doors=[('#leadership', 'Leadership', 'For a CTO, VP or Director role: track record, results, leadership style.'),
      ('#conseil',
       'Consulting',
       'Strategic context, cloud architecture and service levels, from assessment to governance.'),
-     ('/en/training/', 'Training', 'The 2026 topics: agentic AI, AI Act, DORA, NIS2, CRA, FinOps, SLOs.'),
-     ('#trading',
-      'AI & quantitative trading',
-      'A lab for governing AI agents on a system where every mistake is measured.')],
+     ('/en/training/', 'Training', 'The 2026 topics: agentic AI, AI Act, DORA, NIS2, CRA, FinOps, SLOs.')],
     lead_h2='Technology leadership',
     lead_p=('For a CTO, VP Engineering or Platform, or Director Infrastructure & Cloud role: thirty years building, '
      'leading and running critical platforms, with teams spread across countries and a P&L to deliver.'),

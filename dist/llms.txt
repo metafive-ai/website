@@ -7,7 +7,6 @@
 - In-house training: 9 courses for IT teams in the 2026 catalogue, 1 to 3 days each.
 - Courses for schools and universities: Bachelor's and Master's modules on IT service governance, infrastructure design, project steering, security and compliance.
 - Technology leadership: open to CTO, VP Engineering / VP Platform and Director Infrastructure & Cloud roles.
-- Lab: Metafive 360°, a personal research project on governing several AI agents, with algorithmic trading as the test bed. No investment advice, no signals, no third-party asset management.
 
 ## Training catalogue 2026
 - [Agentic AI: governance, security and guardrails](https://www.metafive.ai/en/training/agentic-ai/): 2 days. Putting AI agents into production in IT without losing control of what they do.

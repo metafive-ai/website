@@ -469,16 +469,6 @@ def page(T):
   </div>
 </div></section>
 {videos}
-<section class="section section--ink section--lab" id="trading" aria-labelledby="trading-h"><div class="wrap">
-  <div class="section-head"><p class="kicker kicker--ink">04 · {e(T["lab_label"])}</p><h2 id="trading-h">{e(T["trading_h2"])}</h2><p class="lead">{e(T["trading_p"])}</p></div>
-  <div class="tblocks">{tblocks}</div>
-  <div class="tres"><h3>{e(T["trading_res_h3"])}</h3><p>{e(T["trading_res_p"])}</p>
-    <dl class="fmt tres-k">{"".join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in T["trading_res"])}</dl>
-    {trading_charts(T)}
-    <p class="tres-note">{e(T["trading_res_note"])}</p></div>
-  <p class="trading-reuse">{e(T["trading_reuse"])} <a href="{e(T["AC"])}" rel="noopener">{e(T["trading_link"])}</a></p>
-  <p class="disclaimer">{e(T["trading_disclaimer"])}</p>
-</div></section>
 
 <section class="section" id="references" aria-labelledby="references-h"><div class="wrap">
   <div class="section-head"><h2 id="references-h">{e(T["refs_h2"])}</h2><p class="lead">{e(T["refs_intro"])}</p></div>
@@ -735,7 +725,6 @@ def llms_txt():
 - In-house training: {len(KT["courses"])} courses for IT teams in the 2026 catalogue, 1 to 3 days each.
 - Courses for schools and universities: Bachelor's and Master's modules on IT service governance, infrastructure design, project steering, security and compliance.
 - Technology leadership: open to CTO, VP Engineering / VP Platform and Director Infrastructure & Cloud roles.
-- Lab: Metafive 360°, a personal research project on governing several AI agents, with algorithmic trading as the test bed. No investment advice, no signals, no third-party asset management.
 
 ## Training catalogue 2026
 {courses}
