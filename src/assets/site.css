@@ -659,3 +659,23 @@ nav.crumb span { color: var(--steel); }
 .lvl-arch h2 { font-size: var(--step-2); }
 .modules--wide { margin-top: 2.5rem; max-width: 60rem; }
 .courses--page .course-head p { margin-top: .5rem; font-size: 1.12rem; }
+
+/* ===================== 2026-12: softer page (Owner) ===================== */
+/* Navy stays only at the top (header, hero) and the bottom (contact, footer); the two middle bands are light. */
+.chapter { background: var(--mist); color: var(--body); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.chapter h2 { color: var(--ink); }
+.chapter .lead { color: var(--body); }
+.chapter .kicker--accent { color: var(--signal); }
+.chapter-nav a { color: var(--ink); background: #FFFFFF; border-color: var(--line); }
+.chapter-nav a:hover { color: var(--signal); border-color: var(--signal); }
+#ia.section--ink { background: #FFFFFF; color: var(--body); border-top: 1px solid var(--line); }
+#ia.section--ink h2, #ia.section--ink h3 { color: var(--ink); }
+#ia.section--ink .lead { color: var(--ink-2); }
+#ia .eyebrow--ink { color: var(--signal); }
+#ia .steps--ink::before { background: var(--line); }
+#ia .steps--ink li::before { background: #FFFFFF; border-color: var(--signal); color: var(--signal); }
+#ia .steps--ink li:last-child::before { background: var(--signal); border-color: var(--signal); color: #FFFFFF; }
+#ia .steps--ink p { color: var(--body); }
+#ia .guard { border-top-color: var(--line); }
+#ia .guard li { color: var(--body); }
+#ia .guard li::before { background: var(--signal); }
