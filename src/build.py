@@ -65,7 +65,7 @@ def ld_json(lang, extra=()):
     graph = [
         {"@type": "Person", "@id": PERSON_ID, "name": "Mohamed Ben Lakhoua",
          "jobTitle": "Infrastructure & Cloud Architect", "url": C.SITE + "/",
-         "image": C.SITE + "/assets/img/mohamed-ben-lakhoua.jpg",
+         "image": C.SITE + "/assets/img/mbl-headshot.jpg",
          "worksFor": {"@id": ORG_ID}, "knowsLanguage": ["fr", "en", "ar"],
          "knowsAbout": ["Cloud architecture", "Service Level Management", "Site Reliability Engineering", "FinOps",
                         "Business continuity", "Digital Operational Resilience Act (DORA)"],
@@ -332,62 +332,62 @@ def levels_parts(T, h="h3"):
     return lvl, formulas
 
 
-def page(T):
+kick = lambda i, label: f'<p class="kicker kicker--accent">0{i} · {e(label)}</p>'
+
+
+def crumb_nav(T):
+    """Breadcrumb for a page one level below home, as on the course pages."""
+    L = (K.FR if T["lang"] == "fr" else K.EN)["labels"]
+    return f'<nav class="crumb" aria-label="{e(L["crumbs"])}"><a href="{T["path"]}">{e(T["home_label"])}</a></nav>'
+
+
+def videos_section(T):
+    """The videos block (training page). Empty while C.VIDEOS is empty."""
     lang = T["lang"]
-    lvl, _ = levels_parts(T)
-    ai_steps = "".join(f"<li><h3>{e(a)}</h3><p>{e(b)}</p></li>" for a, b in T["ai_steps"])
-    ai_guard = "".join(f"<li>{e(x)}</li>" for x in T["ai_guard"])
-    steps = "".join(f"<li><h3>{e(a)}</h3><p>{e(b)}</p></li>" for a, b in T["steps"])
-    domains = "".join(
-        f'<article class="domain"><h3>{e(a)}</h3><p class="domain-p">{e(b)}</p>'
-        f'<ul class="domain-list">' + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul>"
-        f'<ul class="tags">' + "".join(f"<li>{e(t)}</li>" for t in tags) + "</ul></article>"
-        for a, b, items, tags in T["domains"])
-    KT = K.FR if lang == "fr" else K.EN
-    ST = S.FR if lang == "fr" else S.EN
-    modules = "".join(module_li(c) for c in KT["courses"])
-    proof = "".join(f"<li>{e(x)}</li>" for x in T["train_proof"])
+    if not C.VIDEOS:
+        return ""
+    items = ""
+    for v in C.VIDEOS:
+        title = v["title_" + lang]
+        thumb = f'<img src="{e(v["thumb"])}" alt="" loading="lazy">' if v.get("thumb") else ""
+        items += (f'<figure class="video"><div class="video-frame">{thumb}'
+                  f'<button class="video-play" type="button" data-yt="{e(v["id"])}" data-title="{e(title)}">'
+                  f'<span>{e(T["video_play"])}</span></button></div>'
+                  f'<figcaption>{e(title)}<small>{e(v.get("duration", ""))}</small></figcaption></figure>')
+    return (f'<section class="section" id="videos" aria-labelledby="videos-h"><div class="wrap">'
+            f'<div class="section-head"><h2 id="videos-h">{e(T["videos_h2"])}</h2><p class="lead">{e(T["videos_intro"])}</p></div>'
+            f'<div class="videos">{items}</div><p class="video-consent">{e(T["video_consent"])}</p></div></section>')
+
+
+def moved_sections(T):
+    """Old home anchors -> their new address. Fragments never reach the server, so the home page
+    forwards them in the browser (see home_redirect)."""
+    KT = K.FR if T["lang"] == "fr" else K.EN
+    m = {"leadership": T["leadership_path"] + "#leadership", "formation": KT["path"]}
+    m.update({k: T["conseil_path"] + "#" + k for k in ("conseil", "contexte", "architecture", "methode", "niveaux", "ia")})
+    if C.VIDEOS:
+        m["videos"] = KT["path"] + "#videos"
+    return m
+
+
+def home_redirect(T):
+    m = json.dumps(moved_sections(T), separators=(",", ":"))
+    return ('<script>(function(){var m=' + m + ',t=m[location.hash.slice(1)];'
+            'if(t)location.replace(t);})();</script>')
+
+
+def page(T):
+    """Home: hero, the three doors (each to its own page), references, about."""
     figures = "".join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in T["figures"])
     envs = "".join(f"<li>{e(x)}</li>" for x in T["envs"])
     certs = "".join(f"<li>{e(x)}</li>" for x in T["certs"])
     stds = "".join(f"<li>{e(x)}</li>" for x in T["stds"])
-    why = "".join(
-        f'<div class="why"><dt>{e(a)}</dt><dd><p>{e(b)}</p><ul class="tags">'
-        + "".join(f"<li>{e(t)}</li>" for t in tags) + "</ul></dd></div>" for a, b, tags in T["why"])
     about = "".join(f"<p>{e(x)}</p>" for x in T["about_p"])
     links = "".join(f'<a href="{e(u)}" rel="noopener">{e(t)}</a>' for t, u in T["about_links"])
-
-    videos = ""
-    if C.VIDEOS:
-        items = ""
-        for v in C.VIDEOS:
-            title = v["title_" + lang]
-            thumb = f'<img src="{e(v["thumb"])}" alt="" loading="lazy">' if v.get("thumb") else ""
-            items += (f'<figure class="video"><div class="video-frame">{thumb}'
-                      f'<button class="video-play" type="button" data-yt="{e(v["id"])}" data-title="{e(title)}">'
-                      f'<span>{e(T["video_play"])}</span></button></div>'
-                      f'<figcaption>{e(title)}<small>{e(v.get("duration", ""))}</small></figcaption></figure>')
-        videos = (f'<section class="section" id="videos" aria-labelledby="videos-h"><div class="wrap">'
-                  f'<div class="section-head"><h2 id="videos-h">{e(T["videos_h2"])}</h2><p class="lead">{e(T["videos_intro"])}</p></div>'
-                  f'<div class="videos">{items}</div><p class="video-consent">{e(T["video_consent"])}</p></div></section>')
-
     doors = "".join(
         f'<a class="door" href="{h}"><span class="door-n">0{i}</span><span class="door-k">{e(k)}</span><span class="door-t">{e(t)}</span></a>'
         for i, (h, k, t) in enumerate(T["doors"], start=1))
-    kick = lambda i, label: f'<p class="kicker kicker--accent">0{i} · {e(label)}</p>'
-
-    roles = "".join(f"<li>{e(x)}</li>" for x in T["lead_roles"])
-    tl = "".join(
-        f'<li class="tl-item"><span class="tl-when">{e(when)}</span><div class="tl-body"><h4>{e(role)}</h4>'
-        f'<p class="tl-org">{e(org)}</p><p class="tl-ctx">{e(ctx)}</p><ul>' + "".join(f"<li>{e(x)}</li>" for x in pts) + "</ul></div></li>"
-        for when, role, org, ctx, pts in T["lead_tl"])
-    bring = "".join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in T["lead_bring"])
-    cnav = "".join(f'<a href="{h}">{e(t)}</a>' for h, t in T["conseil_nav"])
-    eb = f'<p class="eyebrow">{e(T["eyebrow_conseil"])}</p>'
-    tblocks = "".join(
-        f'<div class="tblock"><h3>{e(h)}</h3><ul>' + "".join(f"<li>{e(x)}</li>" for x in xs) + "</ul></div>"
-        for h, xs in T["trading_blocks"])
-    body = f"""
+    body = f"""{home_redirect(T)}
 <section class="hero"><div class="wrap hero-grid">
   <div class="hero-text">
     <p class="kicker kicker--ink">{e(T["hero_eyebrow"])}</p>
@@ -395,11 +395,11 @@ def page(T):
     <p class="hero-p">{e(T["hero_p"])}</p>
     <div class="hero-actions">
       <a class="btn btn--accent" href="{C.CALENDLY}" rel="noopener">{e(T["cta_book"])}</a>
-      <a class="btn btn--line" href="#leadership">{e(T["hero_cta2"])}</a>
+      <a class="btn btn--line" href="{T["leadership_path"]}">{e(T["hero_cta2"])}</a>
     </div>
   </div>
   <figure class="hero-photo">
-    <picture><source srcset="/assets/img/mohamed-ben-lakhoua.webp" type="image/webp"><img src="/assets/img/mohamed-ben-lakhoua.jpg" alt="Mohamed Ben Lakhoua" width="640" height="640"></picture>
+    <picture><source srcset="/assets/img/mbl-portrait.webp" type="image/webp"><img src="/assets/img/mbl-portrait.jpg" alt="Mohamed Ben Lakhoua" width="960" height="1200" fetchpriority="high"></picture>
     <figcaption><strong>Mohamed Ben Lakhoua</strong><span>{e(T["hero_caption"])}</span></figcaption>
   </figure>
 </div>
@@ -411,8 +411,34 @@ def page(T):
   <nav class="doors" aria-label="{e(T["doors_label"])}">{doors}</nav>
 </div></section>
 
-<section class="section" id="leadership" aria-labelledby="leadership-h"><div class="wrap">
-  <div class="section-head">{kick(1, T["doors"][0][1])}<h2 id="leadership-h">{e(T["lead_h2"])}</h2><p class="lead">{e(T["lead_p"])}</p></div>
+<section class="section" id="references" aria-labelledby="references-h"><div class="wrap">
+  <div class="section-head"><h2 id="references-h">{e(T["refs_h2"])}</h2><p class="lead">{e(T["refs_intro"])}</p></div>
+  <div class="refs-cols">
+    <div><h3>{e(T["envs_h3"])}</h3><ul class="plain">{envs}</ul></div>
+    <div><h3>{e(T["certs_h3"])}</h3><ul class="plain">{certs}</ul>
+      <h3 class="h3-gap">{e(T["stds_h3"])}</h3><ul class="plain">{stds}</ul></div>
+  </div>
+</div></section>
+
+<section class="section" id="apropos" aria-labelledby="apropos-h"><div class="wrap about">
+  <picture><source srcset="/assets/img/mbl-headshot.webp" type="image/webp"><img src="/assets/img/mbl-headshot.jpg" alt="Mohamed Ben Lakhoua" width="800" height="800" loading="lazy"></picture>
+  <div class="about-text"><h2 id="apropos-h">{e(T["about_h2"])}</h2><div style="margin-top:1.25rem">{about}</div><div class="links">{links}</div></div>
+</div></section>
+"""
+    return shell(T, T["path"], T["other_path"], T["title"], T["description"], body)
+
+
+def leadership_page(T):
+    """The leadership chapter on its own address: target roles, track record, what I bring."""
+    roles = "".join(f"<li>{e(x)}</li>" for x in T["lead_roles"])
+    tl = "".join(
+        f'<li class="tl-item"><span class="tl-when">{e(when)}</span><div class="tl-body"><h4>{e(role)}</h4>'
+        f'<p class="tl-org">{e(org)}</p><p class="tl-ctx">{e(ctx)}</p><ul>' + "".join(f"<li>{e(x)}</li>" for x in pts) + "</ul></div></li>"
+        for when, role, org, ctx, pts in T["lead_tl"])
+    bring = "".join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in T["lead_bring"])
+    body = f"""
+<section class="section section--first" id="leadership" aria-labelledby="leadership-h"><div class="wrap">
+  <div class="section-head">{crumb_nav(T)}{kick(1, T["doors"][0][1])}<h1 id="leadership-h">{e(T["lead_h2"])}</h1><p class="lead">{e(T["lead_p"])}</p></div>
   <div class="roles"><h3>{e(T["lead_roles_h3"])}</h3><ul>{roles}</ul></div>
   <div class="lead-grid">
     <div><h3 class="sub-h">{e(T["lead_tl_h3"])}</h3><ol class="tl">{tl}</ol></div>
@@ -423,10 +449,36 @@ def page(T):
     </div>
   </div>
 </div></section>
+"""
+    path = T["leadership_path"]
+    profile = {"@type": "ProfilePage", "@id": C.SITE + path + "#page", "url": C.SITE + path, "name": T["lead_h2"],
+               "description": T["leadership_description"], "inLanguage": T["lang"], "mainEntity": {"@id": PERSON_ID}}
+    crumbs = breadcrumb_ld([(T["home_label"], T["path"]), (T["lead_h2"], path)])
+    return shell(T, path, T["leadership_other_path"], T["leadership_title"], T["leadership_description"], body,
+                 active=path, ld_extra=[profile, crumbs])
 
+
+def conseil_page(T):
+    """The consulting chapter on its own address: context, areas, method, service level chain, AI automation."""
+    lvl, _ = levels_parts(T)
+    ai_steps = "".join(f"<li><h3>{e(a)}</h3><p>{e(b)}</p></li>" for a, b in T["ai_steps"])
+    ai_guard = "".join(f"<li>{e(x)}</li>" for x in T["ai_guard"])
+    steps = "".join(f"<li><h3>{e(a)}</h3><p>{e(b)}</p></li>" for a, b in T["steps"])
+    domains = "".join(
+        f'<article class="domain"><h3>{e(a)}</h3><p class="domain-p">{e(b)}</p>'
+        f'<ul class="domain-list">' + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul>"
+        f'<ul class="tags">' + "".join(f"<li>{e(t)}</li>" for t in tags) + "</ul></article>"
+        for a, b, items, tags in T["domains"])
+    why = "".join(
+        f'<div class="why"><dt>{e(a)}</dt><dd><p>{e(b)}</p><ul class="tags">'
+        + "".join(f"<li>{e(t)}</li>" for t in tags) + "</ul></dd></div>" for a, b, tags in T["why"])
+    cnav = "".join(f'<a href="{h}">{e(t)}</a>' for h, t in T["conseil_nav"])
+    eb = f'<p class="eyebrow">{e(T["eyebrow_conseil"])}</p>'
+    body = f"""
 <section class="chapter" id="conseil" aria-labelledby="conseil-h"><div class="wrap">
+  {crumb_nav(T)}
   {kick(2, T["doors"][1][1])}
-  <h2 id="conseil-h">{e(T["conseil_h2"])}</h2>
+  <h1 id="conseil-h">{e(T["conseil_h2"])}</h1>
   <p class="lead">{e(T["conseil_p"])}</p>
   <nav class="chapter-nav" aria-label="{e(T["conseil_h2"])}">{cnav}</nav>
 </div></section>
@@ -457,34 +509,15 @@ def page(T):
   <ol class="steps steps--ink">{ai_steps}</ol>
   <div class="guard"><h3>{e(T["ai_guard_h3"])}</h3><ul>{ai_guard}</ul></div>
 </div></section>
-
-<section class="section" id="formation" aria-labelledby="formation-h"><div class="wrap">
-  <div class="section-head">{kick(3, T["doors"][2][1])}<h2 id="formation-h">{e(T["train_h2"])}</h2><p class="lead">{e(T["train_intro"])}</p></div>
-  <div class="train">
-    <div><ul class="modules">{modules}</ul>
-    <p class="train-cta"><a class="btn" href="{KT["path"]}#entreprise">{e(T["train_cta"])}</a></p>
-    <div class="school-teaser"><h3>{e(ST["home_h3"])}</h3><p>{e(ST["home_p"])}</p>
-    <p><a class="btn btn--ghost" href="{KT["path"]}#cours">{e(ST["home_cta"])}</a></p></div></div>
-    <aside class="proof"><h3>{e(T["train_proof_h3"])}</h3><ul>{proof}</ul></aside>
-  </div>
-</div></section>
-{videos}
-
-<section class="section" id="references" aria-labelledby="references-h"><div class="wrap">
-  <div class="section-head"><h2 id="references-h">{e(T["refs_h2"])}</h2><p class="lead">{e(T["refs_intro"])}</p></div>
-  <div class="refs-cols">
-    <div><h3>{e(T["envs_h3"])}</h3><ul class="plain">{envs}</ul></div>
-    <div><h3>{e(T["certs_h3"])}</h3><ul class="plain">{certs}</ul>
-      <h3 class="h3-gap">{e(T["stds_h3"])}</h3><ul class="plain">{stds}</ul></div>
-  </div>
-</div></section>
-
-<section class="section" id="apropos" aria-labelledby="apropos-h"><div class="wrap about">
-  <picture><source srcset="/assets/img/mohamed-ben-lakhoua.webp" type="image/webp"><img src="/assets/img/mohamed-ben-lakhoua.jpg" alt="Mohamed Ben Lakhoua" width="640" height="640" loading="lazy"></picture>
-  <div class="about-text"><h2 id="apropos-h">{e(T["about_h2"])}</h2><div style="margin-top:1.25rem">{about}</div><div class="links">{links}</div></div>
-</div></section>
 """
-    return shell(T, T["path"], T["other_path"], T["title"], T["description"], body)
+    path = T["conseil_path"]
+    service = {"@type": "Service", "@id": C.SITE + path + "#service", "name": T["conseil_h2"], "url": C.SITE + path,
+               "description": T["conseil_p"], "provider": {"@id": ORG_ID}, "areaServed": "FR",
+               "hasOfferCatalog": {"@type": "OfferCatalog", "name": T["exp_h2"], "itemListElement": [
+                   {"@type": "Offer", "itemOffered": {"@type": "Service", "name": a}} for a, *_ in T["domains"]]}}
+    crumbs = breadcrumb_ld([(T["home_label"], T["path"]), (T["conseil_h2"], path)])
+    return shell(T, path, T["conseil_other_path"], T["conseil_title"], T["conseil_description"], body,
+                 active=path, ld_extra=[service, crumbs])
 
 
 def course_title(c):
@@ -573,7 +606,7 @@ def catalogue_page(T, KT):
   <aside class="proof school-teach"><h3>{e(ST["teach_h3"])}</h3><ul>{teach}</ul></aside>
   <div class="school-cta"><h3>{e(ST["cta_h3"])}</h3><p>{e(ST["cta_p"])}</p>
     <p><a class="btn" href="mailto:{C.EMAIL}">{e(ST["cta_mail"])} {C.EMAIL}</a></p></div>
-</div></section>
+</div></section>{videos_section(T)}
 """
     # summary page: the list points at the course pages, which carry the full Course data
     catalogue = {"@type": "ItemList", "name": KT["index_h2"], "numberOfItems": len(KT["courses"]),
@@ -696,7 +729,7 @@ def levels_page(T):
 <section class="section section--tint" id="formations" aria-labelledby="formations-h"><div class="wrap">
   <div class="section-head"><h2 id="formations-h">{e(T["levels_more_h2"])}</h2><p class="lead">{e(T["levels_more_p"])}</p></div>
   <ul class="modules modules--wide">{related}</ul>
-  <div class="links"><a href="{C.GITHUB_SLM}" rel="noopener">{e(repo)}</a><a href="{T["path"]}#methode">{e(T["levels_method"])}</a></div>
+  <div class="links"><a href="{C.GITHUB_SLM}" rel="noopener">{e(repo)}</a><a href="{T["conseil_path"]}#methode">{e(T["levels_method"])}</a></div>
 </div></section>
 """
     url = C.SITE + T["levels_path"]
@@ -745,6 +778,10 @@ Format: {fmt} The courses do not prepare for official certification exams and ar
 ## Key pages
 - Home, French: {C.SITE}{C.FR["path"]}
 - Home, English: {C.SITE}{C.EN["path"]}
+- Technology leadership, French: {C.SITE}{C.FR["leadership_path"]}
+- Technology leadership, English: {C.SITE}{C.EN["leadership_path"]}
+- Consulting, French: {C.SITE}{C.FR["conseil_path"]}
+- Consulting, English: {C.SITE}{C.EN["conseil_path"]}
 - Training and courses, French: {C.SITE}{K.FR["path"]}
 - Training and courses, English: {C.SITE}{K.EN["path"]}
 - SLA, SLO, OLA and error budget calculator, French: {C.SITE}{C.FR["levels_path"]}
@@ -766,6 +803,10 @@ def main():
     pages = []   # (path, html), in sitemap order
     for T in (C.FR, C.EN):
         pages.append((T["path"], page(T)))
+    for T in (C.FR, C.EN):
+        pages.append((T["leadership_path"], leadership_page(T)))
+    for T in (C.FR, C.EN):
+        pages.append((T["conseil_path"], conseil_page(T)))
     for T in (C.FR, C.EN):
         pages.append((T["levels_path"], levels_page(T)))
     for T, KT in ((C.FR, K.FR), (C.EN, K.EN)):

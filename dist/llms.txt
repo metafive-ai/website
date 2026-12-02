@@ -38,6 +38,10 @@ Based in Paris – La Défense. On-site, hybrid or remote engagements.
 ## Key pages
 - Home, French: https://www.metafive.ai/
 - Home, English: https://www.metafive.ai/en/
+- Technology leadership, French: https://www.metafive.ai/leadership/
+- Technology leadership, English: https://www.metafive.ai/en/leadership/
+- Consulting, French: https://www.metafive.ai/conseil/
+- Consulting, English: https://www.metafive.ai/en/consulting/
 - Training and courses, French: https://www.metafive.ai/formations/
 - Training and courses, English: https://www.metafive.ai/en/training/
 - SLA, SLO, OLA and error budget calculator, French: https://www.metafive.ai/niveaux-de-service/
