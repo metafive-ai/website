@@ -776,3 +776,38 @@ body { background: var(--page); }
 /* Octagon logo in the header (2026-12) */
 .brand { align-items: center; gap: 0; }
 .brand-logo { width: 1.75rem; height: 1.75rem; margin-right: .6rem; flex: none; }
+
+/* ===================== Night theme (2026-12) =====================
+   html[data-theme="dark"]: set before first paint from the visitor's choice or the device setting.
+   --ink (dark text, dark button fills) and --white (light text on those fills) swap, so buttons invert. */
+.theme-toggle { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; flex: none; }
+.theme-toggle:hover { border-color: var(--signal); color: var(--signal); }
+.theme-toggle:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+.theme-toggle .i-sun { display: none; }
+html[data-theme="dark"] .theme-toggle .i-sun { display: block; }
+html[data-theme="dark"] .theme-toggle .i-moon { display: none; }
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0E1820; --card: #16242E; --band: #122029; --band-line: #22343F;
+  --paper: #13212A; --paper-2: #122029; --mist: #122029; --haze: #122029; --haze-line: #22343F; --line: #2A3C47;
+  --ink: #EEF3F1; --ink-2: #D9E2DF; --body: #C2CEC9; --steel: #9AAAB2; --white: #0E1820;
+  --signal: #3FBF9B; --signal-dark: #74D6B9; --signal-soft: #7FD1BC; --burn: #F0A35E;
+}
+html[data-theme="dark"] .top { background: rgba(14, 24, 32, .92); }
+html[data-theme="dark"] .brand-logo { filter: brightness(1.7) saturate(.9); }
+html[data-theme="dark"] .btn--accent,
+html[data-theme="dark"] .btn--accent:hover,
+html[data-theme="dark"] .top .btn, html[data-theme="dark"] .top .btn:hover,
+html[data-theme="dark"] .contact .btn--light, html[data-theme="dark"] .contact .btn--light:hover,
+html[data-theme="dark"] .seg input:checked + label { color: var(--white); }
+html[data-theme="dark"] .btn--accent:hover { background: var(--signal-dark); border-color: var(--signal-dark); }
+html[data-theme="dark"] .chain li[data-k="budget"] .v { color: #F2B57A; }
+html[data-theme="dark"] .chain li[data-k="uc"] .v { color: #F2D27A; }
+html[data-theme="dark"] .hero-photo img { box-shadow: 0 0 0 1px var(--line); }
+@media (prefers-reduced-motion: no-preference) { body, .top, .hero, .contact, .foot { transition: background-color .2s ease, color .2s ease; } }
+/* Night: the SLA row and formula chips stay dark accents, a step above the page */
+html[data-theme="dark"] .layer--top { background: #0A1218; border-color: var(--signal); color: #EEF3F1; }
+html[data-theme="dark"] .layer--top .layer-tag, html[data-theme="dark"] .layer--top p { color: #A9B8C3; }
+html[data-theme="dark"] .formula code { background: #0A1218; color: var(--signal-soft); box-shadow: 0 0 0 1px var(--line); }
+.top .btn--small { white-space: nowrap; }
