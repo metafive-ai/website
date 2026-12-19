@@ -740,7 +740,7 @@ body { background: var(--page); }
 .ways, .foot, #ia.section--ink { background: var(--page); }
 .hero, .contact, .chapter, .section--tint { background: var(--band); border-color: var(--band-line); }
 .section--tint .rail span { background: var(--band); }
-.btn--light:not(.contact .btn--light), .seg input:checked + label, .links a, .layer, .tags li, .domain, .course, .track, .door, .bring,
+.btn--light:not(.contact .btn--light), .seg input:checked + label, .links a, .layer:not(.layer--top):not(.layer--base), .tags li, .domain, .course, .track, .door, .bring,
 .tblock, .sgroup, .school-cta, .tres, .ccard, .chapter-nav a, #ia .steps--ink li::before { background: var(--card); }
 .rail span, .steps li::before, .tl-item::before { background: var(--page); }
 /* One photo only (the hero): the About section is text alone. */
