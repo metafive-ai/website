@@ -727,3 +727,23 @@ nav.crumb span { color: var(--steel); }
 
 .foot { background: #FFFFFF; color: var(--steel); border-top: 1px solid var(--line); }
 .foot a, .foot summary { color: var(--ink-2); }
+
+/* ===================== Softer page background (2026-12) =====================
+   Pure white was too bright. The page sits on a soft grey-green; cards are a shade lighter;
+   tinted bands a shade darker. Text contrast stays above WCAG AA. */
+:root {
+  --page: #E8EDEB; --card: #F5F7F6; --band: #DCE5E1; --band-line: #C9D6D1;
+  --paper: #EEF2F0; --paper-2: #DCE5E1; --mist: #DCE5E1; --haze: #DCE5E1; --haze-line: #C9D6D1; --line: #CFD9D5;
+}
+body { background: var(--page); }
+.top { background: rgba(232, 237, 235, .94); }
+.ways, .foot, #ia.section--ink { background: var(--page); }
+.hero, .contact, .chapter, .section--tint { background: var(--band); border-color: var(--band-line); }
+.section--tint .rail span { background: var(--band); }
+.btn--light:not(.contact .btn--light), .seg input:checked + label, .links a, .layer, .tags li, .domain, .course, .track, .door, .bring,
+.tblock, .sgroup, .school-cta, .tres, .ccard, .chapter-nav a, #ia .steps--ink li::before { background: var(--card); }
+.rail span, .steps li::before, .tl-item::before { background: var(--page); }
+/* One photo only (the hero): the About section is text alone. */
+.about { grid-template-columns: minmax(0, 1fr); }
+/* Small accent labels stay above 4.5:1 on the softer bands. */
+.kicker--accent, .hero .kicker--ink, .door span, .tl-when { color: var(--signal-dark); }

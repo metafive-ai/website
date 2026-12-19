@@ -65,7 +65,7 @@ def ld_json(lang, extra=()):
     graph = [
         {"@type": "Person", "@id": PERSON_ID, "name": "Mohamed Ben Lakhoua",
          "jobTitle": "Head of Infrastructure & Cloud — DORA Lead Manager", "url": C.SITE + "/",
-         "image": C.SITE + "/assets/img/mbl-headshot.jpg",
+         "image": C.SITE + "/assets/img/mbl-portrait.jpg",
          "worksFor": {"@id": ORG_ID}, "knowsLanguage": ["fr", "en", "de"],
          "knowsAbout": ["Cloud architecture", "Service Level Management", "Site Reliability Engineering", "FinOps",
                         "Business continuity", "Digital Operational Resilience Act (DORA)"],
@@ -421,7 +421,6 @@ def page(T):
 </div></section>
 
 <section class="section" id="apropos" aria-labelledby="apropos-h"><div class="wrap about">
-  <picture><source srcset="/assets/img/mbl-headshot.webp" type="image/webp"><img src="/assets/img/mbl-headshot.jpg" alt="Mohamed Ben Lakhoua" width="800" height="800" loading="lazy"></picture>
   <div class="about-text"><h2 id="apropos-h">{e(T["about_h2"])}</h2><div style="margin-top:1.25rem">{about}</div><div class="links">{links}</div></div>
 </div></section>
 """
