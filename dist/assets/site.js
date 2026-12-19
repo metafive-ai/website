@@ -88,3 +88,23 @@
     b.parentNode.replaceChild(f, b);
   });
 })();
+
+// Night mode toggle: follows the device until the visitor picks a theme.
+(function () {
+  var root = document.documentElement, btn = document.querySelector(".theme-toggle");
+  if (!btn) return;
+  function sync() { btn.setAttribute("aria-pressed", root.getAttribute("data-theme") === "dark" ? "true" : "false"); }
+  sync();
+  btn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    sync();
+  });
+  try {
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (ev) {
+      if (localStorage.getItem("theme")) return;
+      root.setAttribute("data-theme", ev.matches ? "dark" : "light"); sync();
+    });
+  } catch (e) {}
+})();

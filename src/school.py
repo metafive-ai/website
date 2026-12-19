@@ -22,7 +22,7 @@ FR = dict(
     ent_h2="Formations en entreprise",
     h2="Cours en écoles et universités",
     intro=("Pour les écoles d'ingénieurs, les écoles du numérique, les universités et la formation continue. "
-           "J'interviens sur les modules ci-dessous en apportant des cas réels tirés de 30 ans de pilotage "
+           "J'interviens sur les modules ci-dessous en apportant des cas réels tirés de plus de 20 ans de pilotage "
            "d'infrastructures et de services, en Europe et au Moyen-Orient."),
     how_h3="Fonctionnement",
     how=[
@@ -32,7 +32,7 @@ FR = dict(
                     "de Bac+3 à Bac+5."),
         ("Formats", "Cours, TD, études de cas réels, projets tutorés, participation aux jurys. "
                     "Compatible avec les rythmes d'alternance."),
-        ("Langues", "En français ou en anglais ; arabe possible. Sur site en Île-de-France ou à distance."),
+        ("Langues", "En français ou en anglais. Sur site en Île-de-France ou à distance."),
     ],
     groups_h3="Modules",
     groups=[
@@ -94,20 +94,17 @@ FR = dict(
           "Restitution croisée et évaluation"]),
     ],
     ex_cases_h4="Cas réels apportés",
-    ex_cases=["Programme Portail e-Government et Single Sign-On d'Abu Dhabi",
-              "Comptes, rôles et journalisation d'un environnement AWS multi-comptes",
-              "Le contrôle d'accès vu par l'auditeur ISO 27001"],
+    ex_cases=["Comptes, rôles et journalisation d'un environnement AWS multi-comptes",
+              "Le contrôle d'accès vu par l'auditeur ISO 27001",
+              "Programme Portail e-Government et Single Sign-On d'Abu Dhabi"],
     ex_method_h4="Pédagogie",
     ex_method=("Cours interactifs appuyés sur des cas réels, ateliers guidés avec livrables, classe inversée, "
                "évaluation formative (QCM, audits croisés, revue par les pairs), projet fil rouge."),
     teach_h3="Expérience d'enseignement",
-    teach=["Enseignement dès 1998 : applications informatiques et programmes de formation à l'Institut de "
-           "Développement Administratif de Doha.",
-           "Formateur aux 15ᵉ Jeux asiatiques de Doha (2006) : sessions d'accueil et de formation générale, "
-           "programme de leadership ; plus de 31 500 personnes formées par le programme.",
-           "Création de la première académie e-Learning Microsoft du Golfe : plus de 1 000 professionnels IT formés.",
-           "Série vidéo « From SLI to SLO », ateliers et communauté « SRE Champions » au sein d'un grand groupe "
-           "bancaire français."],
+    teach=["Série vidéo « From SLI to SLO », ateliers et communauté « SRE Champions » au sein d'un grand groupe bancaire français (2026).",
+           "Formateur aux 15ᵉ Jeux asiatiques de Doha (2006) : sessions d'accueil et de formation générale, programme de leadership ; plus de 31 500 personnes formées par le programme.",
+           'Création de la première académie e-Learning Microsoft du Golfe : plus de 1\xa0000 professionnels IT formés.',
+           "Enseignement dès 1998 : applications informatiques et programmes de formation à l'Institut de Développement Administratif de Doha."],
     cta_h3="Responsable pédagogique ?",
     cta_p="Envoyez-moi la fiche du module : je vous réponds avec une proposition d'intervention alignée sur votre référentiel.",
     cta_mail="Écrire à",
@@ -134,7 +131,7 @@ EN = dict(
     ent_h2="In-house training",
     h2="Courses for schools and universities",
     intro=("For engineering schools, digital schools, universities and continuing education. "
-           "I teach the modules below with real cases drawn from 30 years of running infrastructure and services "
+           "I teach the modules below with real cases drawn from 20+ years of running infrastructure and services "
            "in Europe and the Middle East."),
     how_h3="How it works",
     how=[
@@ -143,7 +140,7 @@ EN = dict(
         ("Levels", "Bachelor's, Master's, MSc, university Master's, continuing and executive education."),
         ("Formats", "Lectures, tutorials, real case studies, supervised projects, exam panels. "
                     "Compatible with work-study schedules."),
-        ("Languages", "In French or English; Arabic possible. On site in the Paris region or remote."),
+        ("Languages", "In French or English. On site in the Paris region or remote."),
     ],
     groups_h3="Modules",
     groups=[
@@ -205,20 +202,17 @@ EN = dict(
           "Peer presentations and assessment"]),
     ],
     ex_cases_h4="Real cases I bring",
-    ex_cases=["The Abu Dhabi e-Government Portal and Single Sign-On programme",
-              "Accounts, roles and logging in a multi-account AWS environment",
-              "Access control as seen by the ISO 27001 auditor"],
+    ex_cases=['Accounts, roles and logging in a multi-account AWS environment',
+              'Access control as seen by the ISO 27001 auditor',
+              'The Abu Dhabi e-Government Portal and Single Sign-On programme'],
     ex_method_h4="Teaching methods",
     ex_method=("Interactive lectures built on real cases, guided workshops with deliverables, flipped classroom, "
                "formative assessment (quizzes, cross-audits, peer review), a project running through the year."),
     teach_h3="Teaching experience",
-    teach=["Teaching since 1998: computer applications and training programmes at the Institute of "
-           "Administrative Development in Doha.",
-           "Trainer at the 15th Asian Games in Doha (2006): induction and general training sessions, leadership "
-           "programme; more than 31,500 people trained by the programme.",
-           "Founded the first Microsoft e-Learning academy in the Gulf: more than 1,000 IT professionals trained.",
-           "“From SLI to SLO” video series, workshops and an “SRE Champions” community inside a major French "
-           "banking group."],
+    teach=['“From SLI to SLO” video series, workshops and an “SRE Champions” community inside a major French banking group (2026).',
+           'Trainer at the 15th Asian Games in Doha (2006): induction and general training sessions, leadership programme; more than 31,500 people trained by the programme.',
+           'Founded the first Microsoft e-Learning academy in the Gulf: more than 1,000 IT professionals trained.',
+           'Teaching since 1998: computer applications and training programmes at the Institute of Administrative Development in Doha.'],
     cta_h3="Programme lead?",
     cta_p="Send me the module description: I will reply with a teaching proposal aligned with your framework.",
     cta_mail="Write to",

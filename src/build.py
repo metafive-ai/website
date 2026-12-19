@@ -64,9 +64,9 @@ def ld_json(lang, extra=()):
     Only facts visible on the site go here. No certifications, ratings or prices."""
     graph = [
         {"@type": "Person", "@id": PERSON_ID, "name": "Mohamed Ben Lakhoua",
-         "jobTitle": "Infrastructure & Cloud Architect", "url": C.SITE + "/",
-         "image": C.SITE + "/assets/img/mbl-headshot.jpg",
-         "worksFor": {"@id": ORG_ID}, "knowsLanguage": ["fr", "en", "ar"],
+         "jobTitle": "Head of Infrastructure & Cloud — DORA Lead Manager", "url": C.SITE + "/",
+         "image": C.SITE + "/assets/img/mbl-portrait.jpg",
+         "worksFor": {"@id": ORG_ID}, "knowsLanguage": ["fr", "en", "de"],
          "knowsAbout": ["Cloud architecture", "Service Level Management", "Site Reliability Engineering", "FinOps",
                         "Business continuity", "Digital Operational Resilience Act (DORA)"],
          "sameAs": [C.LINKEDIN, C.GITHUB]},
@@ -74,7 +74,7 @@ def ld_json(lang, extra=()):
          "description": ORG_DESC[lang], "image": C.SITE + "/assets/img/og.jpg", "email": C.EMAIL,
          "founder": {"@id": PERSON_ID},
          "address": {"@type": "PostalAddress", "addressLocality": "Courbevoie", "addressCountry": "FR"},
-         "areaServed": "FR", "availableLanguage": ["fr", "en", "ar"],
+         "areaServed": "FR", "availableLanguage": ["fr", "en"],
          "sameAs": ["https://github.com/metafive-ai"]},
         {"@type": "WebSite", "@id": C.SITE + "/#website", "url": C.SITE + "/", "name": "Metafive.ai",
          "inLanguage": ["fr", "en"], "publisher": {"@id": ORG_ID}},
@@ -135,8 +135,12 @@ def shell(T, path, other_path, title, description, body, active="", ld_extra=())
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{C.SITE}/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#14212B">
+<meta name="theme-color" content="#E8EDEB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1820" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<script>(function(){{try{{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}}catch(e){{}}}})();</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={asset_v("site.css")}">
@@ -145,10 +149,11 @@ def shell(T, path, other_path, title, description, body, active="", ld_extra=())
 <body>
 <a class="skip" href="#main">{e(T["skip"])}</a>
 <header class="top"><div class="wrap">
-  <a class="brand" href="{home}"><span class="brand-mark" aria-hidden="true"></span>Metafive<span class="brand-tld">.ai</span></a>
+  <a class="brand" href="{home}"><img class="brand-logo" src="/assets/img/metafive-mark.svg" alt="" width="28" height="28"><span class="brand-name">Metafive<span class="brand-tld">.ai</span></span></a>
   <nav class="nav" aria-label="{"Sections" if lang == "en" else "Sections"}">{nav}</nav>
   <a class="lang" href="{other_path}" hreflang="{"en" if lang == "fr" else "fr"}" lang="{"en" if lang == "fr" else "fr"}" title="{e(T["other_name"])}">{T["other_label"]}</a>
-  <a class="btn btn--small" href="{C.CALENDLY}" rel="noopener">{e(T["cta_book"])}</a>
+  <button class="theme-toggle" type="button" aria-pressed="false" aria-label="{"Dark mode" if lang == "en" else "Mode nuit"}" title="{"Dark mode" if lang == "en" else "Mode nuit"}"><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  <a class="btn btn--small" href="{C.CALENDLY}" rel="noopener"><span class="cta-long">{e(T["cta_book"])}</span><span class="cta-short">{"Book a call" if lang == "en" else "Rendez-vous"}</span></a>
 </div></header>
 
 <main id="main">{body}</main>
@@ -377,16 +382,26 @@ def home_redirect(T):
 
 
 def page(T):
-    """Home: hero, the three doors (each to its own page), references, about."""
+    """Home built for contact: hero with two actions, trusted platforms, three offers with their own
+    call to action, figures, how it works, about, references. Contact block comes from shell()."""
+    from urllib.parse import quote
     figures = "".join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in T["figures"])
     envs = "".join(f"<li>{e(x)}</li>" for x in T["envs"])
     certs = "".join(f"<li>{e(x)}</li>" for x in T["certs"])
     stds = "".join(f"<li>{e(x)}</li>" for x in T["stds"])
     about = "".join(f"<p>{e(x)}</p>" for x in T["about_p"])
     links = "".join(f'<a href="{e(u)}" rel="noopener">{e(t)}</a>' for t, u in T["about_links"])
-    doors = "".join(
-        f'<a class="door" href="{h}"><span class="door-n">0{i}</span><span class="door-k">{e(k)}</span><span class="door-t">{e(t)}</span></a>'
-        for i, (h, k, t) in enumerate(T["doors"], start=1))
+    trust = "".join(f"<li>{e(x)}</li>" for x in T["trust"])
+    offers = ""
+    for i, (o, d) in enumerate(zip(T["offers"], T["doors"]), start=1):
+        pts = "".join(f"<li>{e(x)}</li>" for x in o["pts"])
+        mail = f'mailto:{C.EMAIL}?subject={quote(o["subject"])}'
+        offers += (f'<article class="offer"><p class="offer-k">0{i} · {e(o["k"])}</p>'
+                   f'<h3>{e(o["need"])}</h3><ul class="offer-pts">{pts}</ul>'
+                   f'<div class="offer-cta"><a class="btn" href="{e(mail)}">{e(o["cta"])}</a>'
+                   f'<a class="offer-more" href="{d[0]}">{e(o["more"])} →</a></div></article>')
+    steps = "".join(f'<li><span class="step-n">{i}</span><div><h3>{e(a)}</h3><p>{e(b)}</p></div></li>'
+                    for i, (a, b) in enumerate(T["steps"], start=1))
     body = f"""{home_redirect(T)}
 <section class="hero"><div class="wrap hero-grid">
   <div class="hero-text">
@@ -395,20 +410,33 @@ def page(T):
     <p class="hero-p">{e(T["hero_p"])}</p>
     <div class="hero-actions">
       <a class="btn btn--accent" href="{C.CALENDLY}" rel="noopener">{e(T["cta_book"])}</a>
-      <a class="btn btn--line" href="{T["leadership_path"]}">{e(T["hero_cta2"])}</a>
+      <a class="btn btn--line" href="mailto:{C.EMAIL}">{e(T["hero_email"])}</a>
     </div>
+    <p class="hero-note">{e(T["hero_note"])}</p>
   </div>
   <figure class="hero-photo">
     <picture><source srcset="/assets/img/mbl-portrait.webp" type="image/webp"><img src="/assets/img/mbl-portrait.jpg" alt="Mohamed Ben Lakhoua" width="960" height="1200" fetchpriority="high"></picture>
     <figcaption><strong>Mohamed Ben Lakhoua</strong><span>{e(T["hero_caption"])}</span></figcaption>
   </figure>
 </div>
-<div class="hero-figs"><dl class="wrap figs">{figures}</dl></div>
+<div class="wrap trust"><p class="kicker">{e(T["trust_label"])}</p><ul class="trust-list">{trust}</ul></div>
 </section>
 
-<section class="ways" aria-labelledby="ways-h"><div class="wrap">
-  <h2 id="ways-h" class="kicker">{e(T["doors_label"])}</h2>
-  <nav class="doors" aria-label="{e(T["doors_label"])}">{doors}</nav>
+<section class="section offers-sec" id="offres" aria-labelledby="offers-h"><div class="wrap">
+  <p class="kicker kicker--accent">{e(T["offers_kicker"])}</p>
+  <h2 id="offers-h">{e(T["offers_h2"])}</h2>
+  <div class="offers">{offers}</div>
+</div></section>
+
+<section class="figs-sec" aria-label="{e(T["refs_h2"])}"><dl class="wrap figs">{figures}</dl></section>
+
+<section class="section steps-sec" aria-labelledby="steps-h"><div class="wrap">
+  <h2 id="steps-h">{e(T["steps_h2"])}</h2>
+  <ol class="how">{steps}</ol>
+</div></section>
+
+<section class="section section--tint" id="apropos" aria-labelledby="apropos-h"><div class="wrap about">
+  <div class="about-text"><h2 id="apropos-h">{e(T["about_h2"])}</h2><div style="margin-top:1.25rem">{about}</div><div class="links">{links}</div></div>
 </div></section>
 
 <section class="section" id="references" aria-labelledby="references-h"><div class="wrap">
@@ -418,11 +446,6 @@ def page(T):
     <div><h3>{e(T["certs_h3"])}</h3><ul class="plain">{certs}</ul>
       <h3 class="h3-gap">{e(T["stds_h3"])}</h3><ul class="plain">{stds}</ul></div>
   </div>
-</div></section>
-
-<section class="section" id="apropos" aria-labelledby="apropos-h"><div class="wrap about">
-  <picture><source srcset="/assets/img/mbl-headshot.webp" type="image/webp"><img src="/assets/img/mbl-headshot.jpg" alt="Mohamed Ben Lakhoua" width="800" height="800" loading="lazy"></picture>
-  <div class="about-text"><h2 id="apropos-h">{e(T["about_h2"])}</h2><div style="margin-top:1.25rem">{about}</div><div class="links">{links}</div></div>
 </div></section>
 """
     return shell(T, T["path"], T["other_path"], T["title"], T["description"], body)
@@ -751,7 +774,7 @@ def llms_txt():
     track = "\n".join(f"- {when}: {role}, {org}. {ctx}" for when, role, org, ctx, _ in T["lead_tl"])
     return f"""# Metafive.ai — Mohamed Ben Lakhoua
 
-> Infrastructure & Cloud Architect based in Paris – La Défense (Courbevoie, France). Thirty years leading, designing and hardening critical platforms in Tunisia, Qatar, the United Arab Emirates, Germany and France. Independent consulting and training under the name Metafive.ai. Works in French, English and Arabic.
+> Head of Infrastructure & Cloud — DORA Lead Manager, based in Paris – La Défense (Courbevoie, France). 20+ years leading, designing and hardening critical platforms in France, Germany, the United Arab Emirates, Qatar and Tunisia. Open to technology leadership roles; independent consulting, training and teaching under the name Metafive.ai. Works in French and English, with basic German.
 
 ## What I do
 - Consulting: cloud and hybrid architecture; resilience and compliance (business continuity, DORA, ISO 22301, ISO/IEC 27001 audit preparation); Service Level Management and operational excellence (the SLI → SLO → OLA → UC → SLA chain, SRE, ITIL); AI automation of IT operations with human sign-off.

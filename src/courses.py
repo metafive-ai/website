@@ -17,7 +17,7 @@ FR = dict(
     format=[
         ("Intra-entreprise", "6 à 12 participants d'une même organisation, pour travailler sur vos cas réels."),
         ("Présentiel ou distanciel", "Sur site en Île-de-France, ou à distance en demi-journées."),
-        ("Trois langues", "En français, en anglais ou en arabe ; supports en français ou en anglais."),
+        ("Deux langues", "En français ou en anglais, supports compris."),
         ("Sur mesure", "Programme ajusté après un entretien de cadrage ; cours combinables en parcours."),
     ],
     assess_h3="Évaluation",
@@ -253,7 +253,7 @@ EN = dict(
     format=[
         ("In-house", "6 to 12 participants from the same organisation, working on your real cases."),
         ("On site or remote", "On site in the Paris region, or remote in half-day sessions."),
-        ("Three languages", "In French, English or Arabic; materials in French or English."),
+        ("Two languages", "In French or English, materials included."),
         ("Tailored", "Programme adjusted after a scoping interview; courses can be combined into tracks."),
     ],
     assess_h3="Assessment",

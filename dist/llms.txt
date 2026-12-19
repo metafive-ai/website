@@ -1,6 +1,6 @@
 # Metafive.ai — Mohamed Ben Lakhoua
 
-> Infrastructure & Cloud Architect based in Paris – La Défense (Courbevoie, France). Thirty years leading, designing and hardening critical platforms in Tunisia, Qatar, the United Arab Emirates, Germany and France. Independent consulting and training under the name Metafive.ai. Works in French, English and Arabic.
+> Head of Infrastructure & Cloud — DORA Lead Manager, based in Paris – La Défense (Courbevoie, France). 20+ years leading, designing and hardening critical platforms in France, Germany, the United Arab Emirates, Qatar and Tunisia. Open to technology leadership roles; independent consulting, training and teaching under the name Metafive.ai. Works in French and English, with basic German.
 
 ## What I do
 - Consulting: cloud and hybrid architecture; resilience and compliance (business continuity, DORA, ISO 22301, ISO/IEC 27001 audit preparation); Service Level Management and operational excellence (the SLI → SLO → OLA → UC → SLA chain, SRE, ITIL); AI automation of IT operations with human sign-off.
@@ -19,19 +19,20 @@
 - [SRE & SLOs](https://www.metafive.ai/en/training/sre-slos/): 2 days. Measuring reliability from the user's point of view, setting objectives and steering trade-offs with the error budget.
 - [Service Level Management: SLAs, OLAs and UCs](https://www.metafive.ai/en/training/service-level-management/): 2 days. Writing achievable service commitments, from the customer contract down to internal teams and suppliers.
 
-Format: 6 to 12 participants from the same organisation, working on your real cases. On site in the Paris region, or remote in half-day sessions. In French, English or Arabic; materials in French or English. Programme adjusted after a scoping interview; courses can be combined into tracks. The courses do not prepare for official certification exams and are not legal advice. Prices are not published.
+Format: 6 to 12 participants from the same organisation, working on your real cases. On site in the Paris region, or remote in half-day sessions. In French or English, materials included. Programme adjusted after a scoping interview; courses can be combined into tracks. The courses do not prepare for official certification exams and are not legal advice. Prices are not published.
 
 ## Track record
+- 2026 – Present: Service Level Agreements Architect, Crédit Agricole (CA-GIP). Service commitments for critical products (IaaS, CaaS, PaaS) in a regulated banking environment.
 - 2022 – 2026: Global Director, Platform Engineering & Cloud Operations, The Sandbox · Paris. Global consumer platform, 8M+ users; reporting to the CTO, with Executive Committee exposure.
 - 2018 – 2022: Head of Platform Operations & Cloud Delivery, ]init[ AG · Berlin. Public sector and regulated financial services: NATO, European Patent Office, Stuttgart Stock Exchange.
 - 2008 – 2018: Director, Regional Operations & Platform Delivery, ]init[ AG · Abu Dhabi. e-Government programme: a sovereign Tier-4 platform connecting 50+ ministries, agencies and banks, run 24/7.
-- 1997 – 2008: Chief Information Officer, Qatar Foundation · Doha. National digital services under formal service commitments.
+- 1997 – 2008: Director of Information Systems, Qatar Foundation · Doha. National digital services under formal service commitments.
 
 ## Where and how
 Based in Paris – La Défense. On-site, hybrid or remote engagements.
 
 ## Contact
-- Email: mo@metafive.ai
+- Email: contact@metafive.ai
 - Book a 30-minute call: https://calendly.com/metafive
 - LinkedIn: https://www.linkedin.com/in/mohamed-ben-lakhoua/
 
