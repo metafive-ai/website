@@ -382,16 +382,26 @@ def home_redirect(T):
 
 
 def page(T):
-    """Home: hero, the three doors (each to its own page), references, about."""
+    """Home built for contact: hero with two actions, trusted platforms, three offers with their own
+    call to action, figures, how it works, about, references. Contact block comes from shell()."""
+    from urllib.parse import quote
     figures = "".join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in T["figures"])
     envs = "".join(f"<li>{e(x)}</li>" for x in T["envs"])
     certs = "".join(f"<li>{e(x)}</li>" for x in T["certs"])
     stds = "".join(f"<li>{e(x)}</li>" for x in T["stds"])
     about = "".join(f"<p>{e(x)}</p>" for x in T["about_p"])
     links = "".join(f'<a href="{e(u)}" rel="noopener">{e(t)}</a>' for t, u in T["about_links"])
-    doors = "".join(
-        f'<a class="door" href="{h}"><span class="door-n">0{i}</span><span class="door-k">{e(k)}</span><span class="door-t">{e(t)}</span></a>'
-        for i, (h, k, t) in enumerate(T["doors"], start=1))
+    trust = "".join(f"<li>{e(x)}</li>" for x in T["trust"])
+    offers = ""
+    for i, (o, d) in enumerate(zip(T["offers"], T["doors"]), start=1):
+        pts = "".join(f"<li>{e(x)}</li>" for x in o["pts"])
+        mail = f'mailto:{C.EMAIL}?subject={quote(o["subject"])}'
+        offers += (f'<article class="offer"><p class="offer-k">0{i} · {e(o["k"])}</p>'
+                   f'<h3>{e(o["need"])}</h3><ul class="offer-pts">{pts}</ul>'
+                   f'<div class="offer-cta"><a class="btn" href="{e(mail)}">{e(o["cta"])}</a>'
+                   f'<a class="offer-more" href="{d[0]}">{e(o["more"])} →</a></div></article>')
+    steps = "".join(f'<li><span class="step-n">{i}</span><div><h3>{e(a)}</h3><p>{e(b)}</p></div></li>'
+                    for i, (a, b) in enumerate(T["steps"], start=1))
     body = f"""{home_redirect(T)}
 <section class="hero"><div class="wrap hero-grid">
   <div class="hero-text">
@@ -400,20 +410,33 @@ def page(T):
     <p class="hero-p">{e(T["hero_p"])}</p>
     <div class="hero-actions">
       <a class="btn btn--accent" href="{C.CALENDLY}" rel="noopener">{e(T["cta_book"])}</a>
-      <a class="btn btn--line" href="{T["leadership_path"]}">{e(T["hero_cta2"])}</a>
+      <a class="btn btn--line" href="mailto:{C.EMAIL}">{e(T["hero_email"])}</a>
     </div>
+    <p class="hero-note">{e(T["hero_note"])}</p>
   </div>
   <figure class="hero-photo">
     <picture><source srcset="/assets/img/mbl-portrait.webp" type="image/webp"><img src="/assets/img/mbl-portrait.jpg" alt="Mohamed Ben Lakhoua" width="960" height="1200" fetchpriority="high"></picture>
     <figcaption><strong>Mohamed Ben Lakhoua</strong><span>{e(T["hero_caption"])}</span></figcaption>
   </figure>
 </div>
-<div class="hero-figs"><dl class="wrap figs">{figures}</dl></div>
+<div class="wrap trust"><p class="kicker">{e(T["trust_label"])}</p><ul class="trust-list">{trust}</ul></div>
 </section>
 
-<section class="ways" aria-labelledby="ways-h"><div class="wrap">
-  <h2 id="ways-h" class="kicker">{e(T["doors_label"])}</h2>
-  <nav class="doors" aria-label="{e(T["doors_label"])}">{doors}</nav>
+<section class="section offers-sec" id="offres" aria-labelledby="offers-h"><div class="wrap">
+  <p class="kicker kicker--accent">{e(T["offers_kicker"])}</p>
+  <h2 id="offers-h">{e(T["offers_h2"])}</h2>
+  <div class="offers">{offers}</div>
+</div></section>
+
+<section class="figs-sec" aria-label="{e(T["refs_h2"])}"><dl class="wrap figs">{figures}</dl></section>
+
+<section class="section steps-sec" aria-labelledby="steps-h"><div class="wrap">
+  <h2 id="steps-h">{e(T["steps_h2"])}</h2>
+  <ol class="how">{steps}</ol>
+</div></section>
+
+<section class="section section--tint" id="apropos" aria-labelledby="apropos-h"><div class="wrap about">
+  <div class="about-text"><h2 id="apropos-h">{e(T["about_h2"])}</h2><div style="margin-top:1.25rem">{about}</div><div class="links">{links}</div></div>
 </div></section>
 
 <section class="section" id="references" aria-labelledby="references-h"><div class="wrap">
@@ -423,10 +446,6 @@ def page(T):
     <div><h3>{e(T["certs_h3"])}</h3><ul class="plain">{certs}</ul>
       <h3 class="h3-gap">{e(T["stds_h3"])}</h3><ul class="plain">{stds}</ul></div>
   </div>
-</div></section>
-
-<section class="section" id="apropos" aria-labelledby="apropos-h"><div class="wrap about">
-  <div class="about-text"><h2 id="apropos-h">{e(T["about_h2"])}</h2><div style="margin-top:1.25rem">{about}</div><div class="links">{links}</div></div>
 </div></section>
 """
     return shell(T, T["path"], T["other_path"], T["title"], T["description"], body)

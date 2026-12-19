@@ -3,7 +3,7 @@
 Facts come from the profile repo (mlakhoua-rgb/cv) — keep them in sync."""
 
 CALENDLY = "https://calendly.com/metafive"
-EMAIL = "mo@metafive.ai"
+EMAIL = "contact@metafive.ai"
 LINKEDIN = "https://www.linkedin.com/in/mohamed-ben-lakhoua/"
 GITHUB_SLM = "https://github.com/metafive-ai/service-level-management"
 GITHUB = "https://github.com/mlakhoua-rgb"
@@ -264,7 +264,7 @@ FR = dict(
     contact_where='Basé à Paris – La Défense. Missions sur site, hybrides ou à distance.',
     legal_summary='Mentions légales',
     legal=['Éditeur et directeur de la publication : Mohamed Ben Lakhoua (Metafive.ai), Courbevoie, France — '
-     'mo@metafive.ai.',
+     'contact@metafive.ai.',
      'Hébergement : Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis.',
      "Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. La prise de rendez-vous est "
      "assurée par Calendly ; les vidéos, lorsqu'elles sont lancées, par YouTube."],
@@ -669,7 +669,7 @@ EN = dict(
     contact_email_label='Send an email',
     contact_where='Based in Paris – La Défense. On-site, hybrid or remote engagements.',
     legal_summary='Legal notice',
-    legal=['Publisher: Mohamed Ben Lakhoua (Metafive.ai), Courbevoie, France — mo@metafive.ai.',
+    legal=['Publisher: Mohamed Ben Lakhoua (Metafive.ai), Courbevoie, France — contact@metafive.ai.',
      'Hosting: Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA.',
      'This site sets no cookies and uses no analytics. Booking is handled by Calendly; videos, once played, by '
      'YouTube.'],
@@ -830,4 +830,70 @@ EN = dict(
     trading_disclaimer=('Personal research and engineering project. This site provides no investment advice, no signals and no '
      'third-party asset management. Trading leveraged products carries a high risk of capital loss.'),
     AC='https://github.com/metafive-ai/agent-constitution',
+)
+
+# ---------------- Home page built for contact (2026-12) ----------------
+FR.update(
+    hero_p=('Plus de 20 ans en France, en Allemagne, aux Émirats arabes unis, au Qatar et en Tunisie. '
+            'Un poste de direction, une mission de conseil ou une formation : parlons de votre besoin.'),
+    hero_email='Écrire · contact@metafive.ai',
+    hero_note='Premier échange de 30 minutes · sur site en Île-de-France, hybride ou à distance · en français ou en anglais',
+    trust_label="Ils m'ont confié leurs plateformes",
+    trust=['Crédit Agricole (CA-GIP)', 'The Sandbox', 'Bourse de Stuttgart', 'Office européen des brevets',
+           "e-Government d'Abu Dhabi", 'Qatar Foundation'],
+    offers_kicker='Quel est votre besoin ?',
+    offers_h2='Trois façons de travailler ensemble',
+    offers=[
+        dict(k='Leadership', need='Vous recrutez un CTO, un VP Engineering ou un Directeur Infrastructure & Cloud.',
+             pts=['144 personnes dirigées dans 5 pays (The Sandbox)',
+                  '99,92 % à 99,95 % de disponibilité tenue et mesurée',
+                  "EBIT et KPI d'ingénierie portés jusqu'au Comex"],
+             cta="Discuter d'un poste", subject='Poste de direction', more='Voir le parcours'),
+        dict(k='Conseil', need='Vous devez tenir DORA, vos engagements de service ou vos coûts cloud.',
+             pts=['Architecture cloud et hybride, PCA / PRA',
+                  'Chaîne SLA → SLO → OLA → UC calculée et tenable',
+                  "FinOps : 250 K$ à 750 K$ d'économies annuelles"],
+             cta='Parler de votre contexte', subject='Mission de conseil', more='Voir le conseil'),
+        dict(k='Formation & enseignement', need='Vous formez vos équipes ou cherchez un intervenant pour un module.',
+             pts=['9 formations intra : IA agentique, AI Act, DORA, FinOps, SLO…',
+                  'Cours en écoles et universités : Bachelor, Mastère, MSc',
+                  'En français ou en anglais, sur site ou à distance'],
+             cta='Demander un programme', subject='Formation ou cours', more='Voir le catalogue'),
+    ],
+    steps_h2='Comment ça se passe',
+    steps=[('Un échange de 30 minutes', 'Votre contexte, vos enjeux, vos échéances.'),
+           ('Une proposition écrite', 'Périmètre, livrables et calendrier.'),
+           ('Le démarrage', 'Sur site en Île-de-France, hybride ou à distance.')],
+)
+EN.update(
+    hero_p=('20+ years in France, Germany, the United Arab Emirates, Qatar and Tunisia. '
+            'A leadership role, a consulting engagement or a training programme: let’s talk about what you need.'),
+    hero_email='Email · contact@metafive.ai',
+    hero_note='First 30-minute call · on site in the Paris region, hybrid or remote · in French or English',
+    trust_label='Platforms entrusted to me',
+    trust=['Crédit Agricole (CA-GIP)', 'The Sandbox', 'Stuttgart Stock Exchange', 'European Patent Office',
+           'Abu Dhabi e-Government', 'Qatar Foundation'],
+    offers_kicker='What do you need?',
+    offers_h2='Three ways to work together',
+    offers=[
+        dict(k='Leadership', need='You are hiring a CTO, a VP Engineering or a Head of Infrastructure & Cloud.',
+             pts=['144 people led across 5 countries (The Sandbox)',
+                  '99.92% to 99.95% availability, held and measured',
+                  'EBIT and engineering KPIs reported up to the Executive Committee'],
+             cta='Discuss a role', subject='Leadership role', more='See my track record'),
+        dict(k='Consulting', need='You must meet DORA, your service commitments or your cloud costs.',
+             pts=['Cloud and hybrid architecture, BCP / DR',
+                  'SLA → SLO → OLA → UC chain, calculated and tenable',
+                  'FinOps: $250K to $750K annual savings'],
+             cta='Talk about your context', subject='Consulting engagement', more='See consulting'),
+        dict(k='Training & teaching', need='You are training your teams or need a lecturer for a module.',
+             pts=['9 in-house courses: agentic AI, AI Act, DORA, FinOps, SLOs…',
+                  "Courses in schools and universities: Bachelor's, Master's, MSc",
+                  'In French or English, on site or remote'],
+             cta='Request a programme', subject='Training or course', more='See the catalogue'),
+    ],
+    steps_h2='How it works',
+    steps=[('A 30-minute call', 'Your context, your stakes, your deadlines.'),
+           ('A written proposal', 'Scope, deliverables and timeline.'),
+           ('The start', 'On site in the Paris region, hybrid or remote.')],
 )
