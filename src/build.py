@@ -137,6 +137,7 @@ def shell(T, path, other_path, title, description, body, active="", ld_extra=())
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14212B">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={asset_v("site.css")}">
@@ -145,7 +146,7 @@ def shell(T, path, other_path, title, description, body, active="", ld_extra=())
 <body>
 <a class="skip" href="#main">{e(T["skip"])}</a>
 <header class="top"><div class="wrap">
-  <a class="brand" href="{home}"><span class="brand-mark" aria-hidden="true"></span>Metafive<span class="brand-tld">.ai</span></a>
+  <a class="brand" href="{home}"><img class="brand-logo" src="/assets/img/metafive-mark.svg" alt="" width="28" height="28">Metafive<span class="brand-tld">.ai</span></a>
   <nav class="nav" aria-label="{"Sections" if lang == "en" else "Sections"}">{nav}</nav>
   <a class="lang" href="{other_path}" hreflang="{"en" if lang == "fr" else "fr"}" lang="{"en" if lang == "fr" else "fr"}" title="{e(T["other_name"])}">{T["other_label"]}</a>
   <a class="btn btn--small" href="{C.CALENDLY}" rel="noopener">{e(T["cta_book"])}</a>

@@ -773,3 +773,6 @@ body { background: var(--page); }
 .chain li[data-k="budget"] .v { color: #9A4E0C; }
 .chain li[data-k="uc"] .v { color: #7A5A00; }
 @keyframes flash { from { color: var(--signal); } }
+/* Octagon logo in the header (2026-12) */
+.brand { align-items: center; gap: 0; }
+.brand-logo { width: 1.75rem; height: 1.75rem; margin-right: .6rem; flex: none; }
