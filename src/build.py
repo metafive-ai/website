@@ -164,6 +164,7 @@ def shell(T, path, other_path, title, description, body, active="", ld_extra=())
   <div class="hero-actions">
     <a class="btn btn--light" href="{C.CALENDLY}" rel="noopener">{e(T["cta_book"])}</a>
     <a class="btn btn--ghost" href="mailto:{C.EMAIL}">{e(T["contact_email_label"])} · {C.EMAIL}</a>
+    <a class="btn btn--ghost" href="{T["cv_file"]}" download>{e(T["cta_cv"])}</a>
   </div>
   <p class="where">{e(T["contact_where"])}</p>
 </div></section>
@@ -796,6 +797,7 @@ Format: {fmt} The courses do not prepare for official certification exams and ar
 ## Contact
 - Email: {C.EMAIL}
 - Book a 30-minute call: {C.CALENDLY}
+- CV (PDF): {C.SITE}/cv/Mohamed_Ben_Lakhoua_CV_EN.pdf (FR: {C.SITE}/cv/Mohamed_Ben_Lakhoua_CV_FR.pdf)
 - LinkedIn: {C.LINKEDIN}
 
 ## Key pages
