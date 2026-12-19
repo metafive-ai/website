@@ -747,3 +747,29 @@ body { background: var(--page); }
 .about { grid-template-columns: minmax(0, 1fr); }
 /* Small accent labels stay above 4.5:1 on the softer bands. */
 .kicker--accent, .hero .kicker--ink, .door span, .tl-when { color: var(--signal-dark); }
+
+/* ===================== Same tones on every page (2026-12) =====================
+   The last dark blocks (course headers, SLA calculator panel) move to the light palette. */
+.course-head { background: var(--band); color: var(--ink); border-top: 3px solid var(--signal); border-bottom: 1px solid var(--band-line); }
+.course-head h2 { color: var(--ink); }
+.course-head p { color: var(--body); }
+.course-head .course-why-h { color: var(--signal-dark); }
+
+.panel { background: var(--card); color: var(--body); border: 1px solid var(--line); border-top: 3px solid var(--signal); box-shadow: 0 18px 40px -28px rgba(20, 33, 43, .35); }
+.panel-title, .panel h2.panel-title { color: var(--ink); }
+.panel legend, .panel-note, .panel-envs { color: var(--steel); }
+.panel-envs { border-top-color: var(--line); }
+.seg { background: var(--band); }
+.seg label { color: var(--body); }
+.seg input:checked + label { background: var(--ink); color: #FFFFFF; }
+.seg input:focus-visible + label { outline-color: var(--signal); }
+.chain::before { background: linear-gradient(var(--signal), rgba(11, 122, 99, .15)); }
+.chain li { border-top-color: var(--line); }
+.chain li::before { background: var(--card); border-color: var(--signal); }
+.chain li[data-k="cap"]::before { background: var(--signal); }
+.chain .k { color: var(--ink); }
+.chain .v { color: var(--signal-dark); }
+.chain .v small, .chain .d { color: var(--steel); }
+.chain li[data-k="budget"] .v { color: #9A4E0C; }
+.chain li[data-k="uc"] .v { color: #7A5A00; }
+@keyframes flash { from { color: var(--signal); } }
