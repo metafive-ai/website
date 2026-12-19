@@ -853,3 +853,4 @@ html[data-theme="dark"] .layer-ab .lv { background: rgba(63, 191, 155, .12); }
 .how li:last-child .step-n { background: var(--signal); color: var(--white); }
 html[data-theme="dark"] .how li:last-child .step-n { color: var(--white); }
 .hero .wrap.trust { display: block; }
+html[data-theme="dark"] .skip, html[data-theme="dark"] .skip:focus { color: var(--white); }

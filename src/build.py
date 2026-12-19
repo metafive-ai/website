@@ -153,7 +153,7 @@ def shell(T, path, other_path, title, description, body, active="", ld_extra=())
   <nav class="nav" aria-label="{"Sections" if lang == "en" else "Sections"}">{nav}</nav>
   <a class="lang" href="{other_path}" hreflang="{"en" if lang == "fr" else "fr"}" lang="{"en" if lang == "fr" else "fr"}" title="{e(T["other_name"])}">{T["other_label"]}</a>
   <button class="theme-toggle" type="button" aria-pressed="false" aria-label="{"Dark mode" if lang == "en" else "Mode nuit"}" title="{"Dark mode" if lang == "en" else "Mode nuit"}"><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-  <a class="btn btn--small" href="{C.CALENDLY}" rel="noopener"><span class="cta-long">{e(T["cta_book"])}</span><span class="cta-short" aria-hidden="true">{"Book a call" if lang == "en" else "Rendez-vous"}</span></a>
+  <a class="btn btn--small" href="{C.CALENDLY}" rel="noopener"><span class="cta-long">{e(T["cta_book"])}</span><span class="cta-short">{"Book a call" if lang == "en" else "Rendez-vous"}</span></a>
 </div></header>
 
 <main id="main">{body}</main>
