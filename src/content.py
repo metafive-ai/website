@@ -240,10 +240,11 @@ FR = dict(
      'ISO/IEC 20000-1 (2018)',
      'Indicateurs DORA DevOps'],
     certs=['DORA Lead Manager (PECB) — en cours',
+     'Certified AI Security Expert (CAISE)',
      'MIT Sloan Executive Education — AI: Implications for Business Strategy (2026)',
-     'Certified AI Security Expert (CAISE, 2026)',
-     'ITIL 4 Foundation (PeopleCert, 2021)',
-     'ISO 22301 Lead Implementer (BSI, 2016)'],
+     'Certified Web 3.0 Professional (CW3P)',
+     'ITIL v3 et ITIL 4',
+     'ISO 22301 Lead Implementer (BSI)'],
     about_h2='À propos',
     about_p=['Je suis Mohamed Ben Lakhoua, Directeur Infrastructure & Cloud, DORA Lead Manager et fondateur de Metafive.ai. Depuis 1995, '
      "j'ai conçu et gouverné des plateformes critiques en France, en Allemagne, aux Émirats arabes unis, "
@@ -644,10 +645,11 @@ EN = dict(
      'ISO/IEC 20000-1 (2018)',
      'DORA DevOps metrics'],
     certs=['DORA Lead Manager (PECB) — in progress',
+     'Certified AI Security Expert (CAISE)',
      'MIT Sloan Executive Education — AI: Implications for Business Strategy (2026)',
-     'Certified AI Security Expert (CAISE, 2026)',
-     'ITIL 4 Foundation (PeopleCert, 2021)',
-     'ISO 22301 Lead Implementer (BSI, 2016)'],
+     'Certified Web 3.0 Professional (CW3P)',
+     'ITIL v3 and ITIL 4',
+     'ISO 22301 Lead Implementer (BSI)'],
     about_h2='About',
     about_p=['I am Mohamed Ben Lakhoua, Head of Infrastructure & Cloud, DORA Lead Manager and founder of Metafive.ai. Since 1995 I have '
      'designed and governed critical platforms in France, Germany, the United Arab Emirates, Qatar and Tunisia, '
