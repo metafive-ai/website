@@ -1,6 +1,6 @@
 # Metafive.ai — Mohamed Ben Lakhoua
 
-> Head of Infrastructure & Cloud — DORA Lead Manager, based in Paris – La Défense (Courbevoie, France). 20+ years leading, designing and hardening critical platforms in Tunisia, Qatar, the United Arab Emirates, Germany and France. Open to technology leadership roles; independent consulting, training and teaching under the name Metafive.ai. Works in French and English, with basic German.
+> Head of Infrastructure & Cloud — DORA Lead Manager, based in Paris – La Défense (Courbevoie, France). 20+ years leading, designing and hardening critical platforms in France, Germany, the United Arab Emirates, Qatar and Tunisia. Open to technology leadership roles; independent consulting, training and teaching under the name Metafive.ai. Works in French and English, with basic German.
 
 ## What I do
 - Consulting: cloud and hybrid architecture; resilience and compliance (business continuity, DORA, ISO 22301, ISO/IEC 27001 audit preparation); Service Level Management and operational excellence (the SLI → SLO → OLA → UC → SLA chain, SRE, ITIL); AI automation of IT operations with human sign-off.
