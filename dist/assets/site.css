@@ -684,3 +684,46 @@ nav.crumb span { color: var(--steel); }
 .section--first { padding-top: clamp(2.5rem, 6vw, 5rem); }
 .section-head h1, .chapter h1 { font-size: var(--step-4); letter-spacing: -0.03em; }
 .chapter h1 { color: var(--ink); }
+
+/* ===================== Light bands only (2026-12) =====================
+   No full-width dark band: the header, home hero, contact and footer move to light tones,
+   so scrolling never jumps between near-black and white. Dark stays inside cards only
+   (calculator panel, course headers). */
+:root { --haze: #F2F6F5; --haze-line: #DCE6E3; }
+.top { background: rgba(255, 255, 255, .94); backdrop-filter: saturate(140%) blur(8px); border-bottom: 1px solid var(--line); }
+.brand { color: var(--ink); }
+.brand-tld { color: var(--steel); }
+.brand-mark { background: var(--signal); }
+.nav a { color: var(--steel); }
+.nav a:hover, .nav a[aria-current="page"] { color: var(--ink); }
+.lang { color: var(--steel); border-color: var(--line); }
+.lang:hover { color: var(--ink); }
+.top .btn { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+.top .btn:hover { background: var(--signal); border-color: var(--signal); color: #FFFFFF; }
+
+.hero { background: var(--haze); color: var(--ink); border-bottom: 1px solid var(--haze-line); }
+.hero h1 { color: var(--ink); }
+.hero .hero-p { color: var(--body); }
+.hero .kicker--ink { color: var(--signal); }
+.hero-photo img { background: var(--haze-line); }
+.hero-photo figcaption { color: var(--steel); }
+.hero-photo figcaption strong { color: var(--ink); }
+.hero-figs { border-top: 1px solid var(--haze-line); }
+.figs dt { color: var(--ink); }
+.figs dd { color: var(--steel); }
+.btn--line { color: var(--ink); border-color: #B9C6CE; }
+.btn--line:hover { color: var(--signal); border-color: var(--signal); }
+
+.ways { background: #FFFFFF; }
+
+.contact { background: var(--haze); color: var(--body); border-top: 1px solid var(--haze-line); }
+.contact h2 { color: var(--ink); }
+.contact p { color: var(--body); }
+.contact .btn--light { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+.contact .btn--light:hover { background: var(--signal); border-color: var(--signal); color: #FFFFFF; }
+.contact .hero-actions a.btn--ghost { color: var(--ink); border-color: #B9C6CE; }
+.contact .hero-actions a.btn--ghost:hover { color: var(--signal); border-color: var(--signal); }
+.contact .where { color: var(--steel); }
+
+.foot { background: #FFFFFF; color: var(--steel); border-top: 1px solid var(--line); }
+.foot a, .foot summary { color: var(--ink-2); }

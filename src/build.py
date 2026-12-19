@@ -64,9 +64,9 @@ def ld_json(lang, extra=()):
     Only facts visible on the site go here. No certifications, ratings or prices."""
     graph = [
         {"@type": "Person", "@id": PERSON_ID, "name": "Mohamed Ben Lakhoua",
-         "jobTitle": "Infrastructure & Cloud Architect", "url": C.SITE + "/",
+         "jobTitle": "Head of Infrastructure & Cloud — DORA Lead Manager", "url": C.SITE + "/",
          "image": C.SITE + "/assets/img/mbl-headshot.jpg",
-         "worksFor": {"@id": ORG_ID}, "knowsLanguage": ["fr", "en", "ar"],
+         "worksFor": {"@id": ORG_ID}, "knowsLanguage": ["fr", "en", "de"],
          "knowsAbout": ["Cloud architecture", "Service Level Management", "Site Reliability Engineering", "FinOps",
                         "Business continuity", "Digital Operational Resilience Act (DORA)"],
          "sameAs": [C.LINKEDIN, C.GITHUB]},
@@ -74,7 +74,7 @@ def ld_json(lang, extra=()):
          "description": ORG_DESC[lang], "image": C.SITE + "/assets/img/og.jpg", "email": C.EMAIL,
          "founder": {"@id": PERSON_ID},
          "address": {"@type": "PostalAddress", "addressLocality": "Courbevoie", "addressCountry": "FR"},
-         "areaServed": "FR", "availableLanguage": ["fr", "en", "ar"],
+         "areaServed": "FR", "availableLanguage": ["fr", "en"],
          "sameAs": ["https://github.com/metafive-ai"]},
         {"@type": "WebSite", "@id": C.SITE + "/#website", "url": C.SITE + "/", "name": "Metafive.ai",
          "inLanguage": ["fr", "en"], "publisher": {"@id": ORG_ID}},
@@ -751,7 +751,7 @@ def llms_txt():
     track = "\n".join(f"- {when}: {role}, {org}. {ctx}" for when, role, org, ctx, _ in T["lead_tl"])
     return f"""# Metafive.ai — Mohamed Ben Lakhoua
 
-> Infrastructure & Cloud Architect based in Paris – La Défense (Courbevoie, France). Thirty years leading, designing and hardening critical platforms in Tunisia, Qatar, the United Arab Emirates, Germany and France. Independent consulting and training under the name Metafive.ai. Works in French, English and Arabic.
+> Head of Infrastructure & Cloud — DORA Lead Manager, based in Paris – La Défense (Courbevoie, France). 20+ years leading, designing and hardening critical platforms in Tunisia, Qatar, the United Arab Emirates, Germany and France. Open to technology leadership roles; independent consulting, training and teaching under the name Metafive.ai. Works in French and English, with basic German.
 
 ## What I do
 - Consulting: cloud and hybrid architecture; resilience and compliance (business continuity, DORA, ISO 22301, ISO/IEC 27001 audit preparation); Service Level Management and operational excellence (the SLI → SLO → OLA → UC → SLA chain, SRE, ITIL); AI automation of IT operations with human sign-off.

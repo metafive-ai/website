@@ -22,7 +22,7 @@ FR = dict(
     ent_h2="Formations en entreprise",
     h2="Cours en écoles et universités",
     intro=("Pour les écoles d'ingénieurs, les écoles du numérique, les universités et la formation continue. "
-           "J'interviens sur les modules ci-dessous en apportant des cas réels tirés de 30 ans de pilotage "
+           "J'interviens sur les modules ci-dessous en apportant des cas réels tirés de plus de 20 ans de pilotage "
            "d'infrastructures et de services, en Europe et au Moyen-Orient."),
     how_h3="Fonctionnement",
     how=[
@@ -32,7 +32,7 @@ FR = dict(
                     "de Bac+3 à Bac+5."),
         ("Formats", "Cours, TD, études de cas réels, projets tutorés, participation aux jurys. "
                     "Compatible avec les rythmes d'alternance."),
-        ("Langues", "En français ou en anglais ; arabe possible. Sur site en Île-de-France ou à distance."),
+        ("Langues", "En français ou en anglais. Sur site en Île-de-France ou à distance."),
     ],
     groups_h3="Modules",
     groups=[
@@ -134,7 +134,7 @@ EN = dict(
     ent_h2="In-house training",
     h2="Courses for schools and universities",
     intro=("For engineering schools, digital schools, universities and continuing education. "
-           "I teach the modules below with real cases drawn from 30 years of running infrastructure and services "
+           "I teach the modules below with real cases drawn from 20+ years of running infrastructure and services "
            "in Europe and the Middle East."),
     how_h3="How it works",
     how=[
@@ -143,7 +143,7 @@ EN = dict(
         ("Levels", "Bachelor's, Master's, MSc, university Master's, continuing and executive education."),
         ("Formats", "Lectures, tutorials, real case studies, supervised projects, exam panels. "
                     "Compatible with work-study schedules."),
-        ("Languages", "In French or English; Arabic possible. On site in the Paris region or remote."),
+        ("Languages", "In French or English. On site in the Paris region or remote."),
     ],
     groups_h3="Modules",
     groups=[
