@@ -210,8 +210,8 @@ FR = dict(
     train_proof_h3='Former à grande échelle',
     train_proof=["Série vidéo « From SLI to SLO » et communauté « SRE Champions » au sein d'un grand groupe bancaire "
      'français (2026).',
-     'Formateur aux 15ᵉ Jeux asiatiques de Doha (2006) : un programme qui a formé plus de 31 500 bénévoles et '
-     'salariés.',
+     'Formateur aux 15ᵉ Jeux asiatiques de Doha (2006) : environ 5\xa0000 bénévoles formés, deux lettres de '
+     'recommandation.',
      'Création de la première académie e-Learning Microsoft du Golfe : plus de 1 000 professionnels IT formés.'],
     videos_h2='Vidéos',
     videos_intro="Des épisodes courts sur l'architecture, la résilience et les opérations.",
@@ -616,8 +616,8 @@ EN = dict(
      ('AI in IT operations', 'Use cases, risks, governance and the EU AI Act.')],
     train_proof_h3='Training at scale',
     train_proof=['“From SLI to SLO” video series and an “SRE Champions” community inside a major French banking group (2026).',
-     'Trainer at the 15th Asian Games in Doha (2006): a programme that trained more than 31,500 volunteers and '
-     'staff.',
+     'Trainer at the 15th Asian Games in Doha (2006): around 5,000 volunteers trained, two letters of '
+     'recommendation.',
      'Founded the first Microsoft e-Learning academy in the Gulf: more than 1,000 IT professionals trained.'],
     videos_h2='Videos',
     videos_intro='Short episodes on architecture, resilience and operations.',
