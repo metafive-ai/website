@@ -261,6 +261,8 @@ FR = dict(
     contact_p=('Un premier échange de 30 minutes pour comprendre votre contexte : architecture, enjeux de conformité, '
      'engagements, échéances.'),
     contact_email_label='Écrire un email',
+    cta_cv='Télécharger mon CV (PDF)',
+    cv_file='/cv/Mohamed_Ben_Lakhoua_CV_FR.pdf',
     contact_where='Basé à Paris – La Défense. Missions sur site, hybrides ou à distance.',
     legal_summary='Mentions légales',
     legal=['Éditeur et directeur de la publication : Mohamed Ben Lakhoua (Metafive.ai), Courbevoie, France — '
@@ -667,6 +669,8 @@ EN = dict(
     contact_p=('A first 30-minute conversation to understand your context: architecture, compliance stakes, commitments, '
      'deadlines.'),
     contact_email_label='Send an email',
+    cta_cv='Download my CV (PDF)',
+    cv_file='/cv/Mohamed_Ben_Lakhoua_CV_EN.pdf',
     contact_where='Based in Paris – La Défense. On-site, hybrid or remote engagements.',
     legal_summary='Legal notice',
     legal=['Publisher: Mohamed Ben Lakhoua (Metafive.ai), Courbevoie, France — contact@metafive.ai.',
