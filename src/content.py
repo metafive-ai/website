@@ -28,10 +28,10 @@ SKILLS = [
      "title_fr": "Post-mortem d'incident", "title_en": "Incident postmortem",
      "for_fr": "SRE · DevOps · astreinte", "for_en": "SRE · DevOps · on-call",
      "desc_fr": ("Collez le canal d'incident, les alertes ou vos notes : un post-mortem sans recherche de coupable, "
-                 "avec chronologie, temps de détection et de rétablissement, causes confirmées ou à vérifier, et "
-                 "actions avec responsables."),
+                 "avec chronologie, temps de détection et de rétablissement, causes confirmées ou à vérifier, et des "
+                 "actions avec responsables, chacune avec un contrôle qui prouve que le correctif a fonctionné."),
      "desc_en": ("Paste an incident channel, alerts or notes: a blameless postmortem with timeline, time to detect "
-                 "and mitigate, causes marked confirmed or hypothesis, and actions with owners.")},
+                 "and mitigate, causes marked confirmed or hypothesis, and actions with owners and a check that proves each fix worked.")},
     {"n": "03", "folder": "03-aws-cost-quick-check", "zip": "aws-cost-quick-check.zip", "duration": "1:42",
      "title_fr": "Contrôle rapide des coûts AWS", "title_en": "AWS cost quick check",
      "for_fr": "FinOps · AWS · plateforme", "for_en": "FinOps · AWS · platform",
