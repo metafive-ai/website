@@ -63,7 +63,7 @@ La section « Vidéos » apparaît automatiquement. Rien n'est chargé depuis Yo
 
 ## Principes
 
-- Aucun cookie, aucun outil de mesure d'audience, aucune ressource tierce chargée par défaut (RGPD).
+- Aucun cookie, aucune ressource tierce chargée par défaut (RGPD). Seule mesure d'audience : Cloudflare Web Analytics, sans cookie ni donnée personnelle (activée dans le tableau de bord Cloudflare Pages, qui injecte le script ; la CSP de `_headers` autorise `static.cloudflareinsights.com` et `cloudflareinsights.com`).
 - Les faits (dates, chiffres, certifications) viennent du dépôt privé `mlakhoua-rgb/personal` (ex-`cv`), qui est la source de vérité.
 - Référencement : titres ≤ 60 caractères et descriptions ≤ 155 ; les données structurées et `llms.txt` sont générés à partir des mêmes textes que les pages et ne contiennent que des faits visibles sur le site (ni certification, ni prix, ni avis).
 
