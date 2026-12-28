@@ -854,3 +854,19 @@ html[data-theme="dark"] .layer-ab .lv { background: rgba(63, 191, 155, .12); }
 html[data-theme="dark"] .how li:last-child .step-n { color: var(--white); }
 .hero .wrap.trust { display: block; }
 html[data-theme="dark"] .skip, html[data-theme="dark"] .skip:focus { color: var(--white); }
+
+/* Free AI Skills */
+.skcards { list-style: none; margin: 1.5rem 0 1rem; padding: 0; display: grid; gap: 1.5rem; }
+.skcard { display: grid; grid-template-columns: minmax(0, 18rem) 1fr; gap: 1.5rem; padding: 1.25rem; background: var(--white); border: 1px solid var(--line); border-radius: .9rem; align-items: start; }
+.skcard-video { width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: .6rem; background: var(--ink); }
+.skcard-meta { font-size: .85rem; color: var(--signal); font-weight: 600; }
+.skcard h3 { margin-top: .35rem; font-size: var(--step-1); }
+.skcard h3 a { color: inherit; text-decoration: none; }
+.skcard h3 a:hover { color: var(--signal); }
+.skcard p { margin-top: .5rem; color: var(--steel); line-height: 1.55; }
+.skcard .links { margin-top: 1rem; }
+@media (min-width: 961px) { .steps--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.skills-note { margin-top: 1.5rem; }
+.foot-link { color: inherit; }
+@media (max-width: 760px) { .skcard { grid-template-columns: 1fr; } }
+[data-theme="dark"] .skcard { background: transparent; }

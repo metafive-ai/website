@@ -51,6 +51,12 @@ Based in Paris – La Défense. On-site, hybrid or remote engagements.
 
 Each course has its own page in English (linked above) and in French, under https://www.metafive.ai/formations/
 
+## Free AI Skills (Everyday Skills)
+Free Claude skills for DevOps, SRE, FinOps, cloud and datacenter teams, each with a video, test files and a no-AI checklist: https://www.metafive.ai/en/free-ai-skills/ (French: https://www.metafive.ai/skills-ia/). Repository: https://github.com/metafive-ai/everyday-skills
+- [Tailor my CV](https://github.com/metafive-ai/everyday-skills/tree/main/01-tailor-my-cv): Paste a job ad and your CV: a CV and cover letter matched to the job, the gaps a recruiter will spot, and nothing invented.
+- [Incident postmortem](https://github.com/metafive-ai/everyday-skills/tree/main/02-incident-postmortem): Paste an incident channel, alerts or notes: a blameless postmortem with timeline, time to detect and mitigate, causes marked confirmed or hypothesis, and actions with owners.
+- [AWS cost quick check](https://github.com/metafive-ai/everyday-skills/tree/main/03-aws-cost-quick-check): Paste a Cost Explorer or CUR export, or a resource list: where the money goes, what changed, and a ranked list of savings to verify, with evidence, confidence and how to check. No prices from memory.
+
 ## Open source
 - Service Level Management reference: https://github.com/metafive-ai/service-level-management
 - agent-constitution, governance of AI coding agents: https://github.com/metafive-ai/agent-constitution
