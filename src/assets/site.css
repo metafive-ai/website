@@ -865,7 +865,7 @@ html[data-theme="dark"] .skip, html[data-theme="dark"] .skip:focus { color: var(
 .skcard h3 a:hover { color: var(--signal); }
 .skcard p { margin-top: .5rem; color: var(--steel); line-height: 1.55; }
 .skcard .links { margin-top: 1rem; }
-.steps--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 961px) { .steps--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .skills-note { margin-top: 1.5rem; }
 .foot-link { color: inherit; }
 @media (max-width: 760px) { .skcard { grid-template-columns: 1fr; } }
