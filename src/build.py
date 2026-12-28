@@ -171,6 +171,7 @@ def shell(T, path, other_path, title, description, body, active="", ld_extra=())
 
 <footer class="foot"><div class="wrap">
   <span>{e(T["copyright"])}</span>
+  <a class="foot-link" href="{T["skills_path"]}">{e(T["skills_nav"])}</a>
   <details><summary>{e(T["legal_summary"])}</summary>{legal}</details>
 </div></footer>
 <script src="/assets/site.js?v={asset_v("site.js")}" defer></script>
@@ -766,6 +767,57 @@ def levels_page(T):
                  ld_extra=[app, crumbs])
 
 
+
+def skills_page(T):
+    """Free AI Skills: one card per Everyday Skills release (video, zip, test files, checklist), how to install."""
+    lang = T["lang"]
+    cards = ""
+    for k in reversed(C.SKILLS):
+        base = f'{C.SKILLS_REPO}/tree/main/{k["folder"]}'
+        blob = f'{C.SKILLS_REPO}/blob/main/{k["folder"]}'
+        title = k["title_" + lang]
+        cards += (
+            f'<li class="skcard" id="skill-{k["n"]}">'
+            f'<video class="skcard-video" controls preload="none" playsinline width="720" height="720" '
+            f'poster="/assets/img/skills/{k["folder"]}.jpg" aria-label="{e(title)}">'
+            f'<source src="/assets/video/{k["folder"]}.mp4" type="video/mp4"></video>'
+            f'<div class="skcard-body"><p class="skcard-meta">no. {int(k["n"])} · {e(k["for_" + lang])} · {e(k["duration"])}</p>'
+            f'<h3><a href="{base}" rel="noopener">{e(title)}</a></h3><p>{e(k["desc_" + lang])}</p>'
+            f'<div class="links"><a href="{blob}/{k["zip"]}" rel="noopener">{e(T["skills_get"])}</a>'
+            f'<a href="{base}/test" rel="noopener">{e(T["skills_test"])}</a>'
+            f'<a href="{blob}/checklist.md" rel="noopener">{e(T["skills_check"])}</a></div></div></li>')
+    how = "".join(f"<li><h3>{e(a)}</h3><p>{e(b)}</p></li>" for a, b in T["skills_how"])
+    body = f"""
+<section class="page-hero"><div class="wrap">
+  <p class="crumb"><a href="{T["path"]}">{e(T["home_label"])}</a></p>
+  <p class="kicker kicker--accent">{e(T["skills_kicker"])}</p>
+  <h1>{e(T["skills_h1"])}</h1>
+  <p class="hero-p">{e(T["skills_intro"])}</p>
+  <div class="hero-actions"><a class="btn" href="{C.SKILLS_REPO}" rel="noopener">{e(T["skills_repo"])}</a></div>
+</div></section>
+
+<section class="section" id="skills" aria-labelledby="skills-h"><div class="wrap">
+  <h2 id="skills-h">{e(T["skills_list_h2"])}</h2>
+  <ol class="skcards">{cards}</ol>
+  <p class="muted">{e(T["skills_video_note"])}</p>
+</div></section>
+
+<section class="section section--tint" id="installer" aria-labelledby="installer-h"><div class="wrap">
+  <h2 id="installer-h">{e(T["skills_how_h2"])}</h2>
+  <ol class="steps steps--3">{how}</ol>
+  <p class="muted skills-note">{e(T["skills_how_note"])}</p>
+</div></section>
+"""
+    path = T["skills_path"]
+    items = {"@type": "ItemList", "name": T["skills_h1"], "numberOfItems": len(C.SKILLS),
+             "itemListElement": [
+                 {"@type": "ListItem", "position": i, "name": k["title_" + lang],
+                  "url": f'{C.SKILLS_REPO}/tree/main/{k["folder"]}'}
+                 for i, k in enumerate(C.SKILLS, start=1)]}
+    crumbs = breadcrumb_ld([(T["home_label"], T["path"]), (T["skills_h1"], path)])
+    return shell(T, path, T["skills_other_path"], T["skills_title"], T["skills_description"], body,
+                 active=path, ld_extra=[items, crumbs])
+
 def llms_txt():
     """Plain-language description of the site for AI assistants (llms.txt convention).
     Generated from the same data as the pages so it cannot drift. Facts only."""
@@ -773,6 +825,7 @@ def llms_txt():
     courses = "\n".join(f'- [{c["title"]}]({C.SITE}{c["path"]}): {c["duration"]}. {c["tagline"]}' for c in KT["courses"])
     fmt = " ".join(f"{b}" for _, b in KT["format"])
     track = "\n".join(f"- {when}: {role}, {org}. {ctx}" for when, role, org, ctx, _ in T["lead_tl"])
+    skills_list = "\n".join(f'- [{k["title_en"]}]({C.SKILLS_REPO}/tree/main/{k["folder"]}): {k["desc_en"]}' for k in C.SKILLS)
     return f"""# Metafive.ai — Mohamed Ben Lakhoua
 
 > Head of Infrastructure & Cloud — DORA Lead Manager, based in Paris – La Défense (Courbevoie, France). 20+ years leading, designing and hardening critical platforms in France, Germany, the United Arab Emirates, Qatar and Tunisia. Open to technology leadership roles; independent consulting, training and teaching under the name Metafive.ai. Works in French and English, with basic German.
@@ -814,6 +867,10 @@ Format: {fmt} The courses do not prepare for official certification exams and ar
 
 Each course has its own page in English (linked above) and in French, under {C.SITE}{K.FR["path"]}
 
+## Free AI Skills (Everyday Skills)
+Free Claude skills for DevOps, SRE, FinOps, cloud and datacenter teams, each with a video, test files and a no-AI checklist: {C.SITE}{C.EN["skills_path"]} (French: {C.SITE}{C.FR["skills_path"]}). Repository: {C.SKILLS_REPO}
+{skills_list}
+
 ## Open source
 - Service Level Management reference: {C.GITHUB_SLM}
 - agent-constitution, governance of AI coding agents: {T["AC"]}
@@ -834,6 +891,8 @@ def main():
         pages.append((T["conseil_path"], conseil_page(T)))
     for T in (C.FR, C.EN):
         pages.append((T["levels_path"], levels_page(T)))
+    for T in (C.FR, C.EN):
+        pages.append((T["skills_path"], skills_page(T)))
     for T, KT in ((C.FR, K.FR), (C.EN, K.EN)):
         pages.append((KT["path"], catalogue_page(T, KT)))
         pages.extend((c["path"], course_page(T, KT, c)) for c in KT["courses"])

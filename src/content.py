@@ -13,6 +13,36 @@ SITE = "https://www.metafive.ai"
 # The section is hidden while this list is empty.
 VIDEOS = []
 
+# Everyday Skills: free Claude skills published every few days (public repo metafive-ai/everyday-skills).
+# Add one entry per release; the page, nav and llms.txt follow. Video and thumbnail live in assets/.
+SKILLS_REPO = "https://github.com/metafive-ai/everyday-skills"
+SKILLS = [
+    {"n": "01", "folder": "01-tailor-my-cv", "zip": "tailor-my-cv.zip", "duration": "1:37",
+     "title_fr": "Adapter mon CV", "title_en": "Tailor my CV",
+     "for_fr": "Candidats", "for_en": "Job seekers",
+     "desc_fr": ("Collez une offre d'emploi et votre CV : un CV et une lettre alignés sur l'offre, les écarts qu'un "
+                 "recruteur verra, et rien d'inventé."),
+     "desc_en": ("Paste a job ad and your CV: a CV and cover letter matched to the job, the gaps a recruiter will "
+                 "spot, and nothing invented.")},
+    {"n": "02", "folder": "02-incident-postmortem", "zip": "incident-postmortem.zip", "duration": "1:47",
+     "title_fr": "Post-mortem d'incident", "title_en": "Incident postmortem",
+     "for_fr": "SRE · DevOps · astreinte", "for_en": "SRE · DevOps · on-call",
+     "desc_fr": ("Collez le canal d'incident, les alertes ou vos notes : un post-mortem sans recherche de coupable, "
+                 "avec chronologie, temps de détection et de rétablissement, causes confirmées ou à vérifier, et "
+                 "actions avec responsables."),
+     "desc_en": ("Paste an incident channel, alerts or notes: a blameless postmortem with timeline, time to detect "
+                 "and mitigate, causes marked confirmed or hypothesis, and actions with owners.")},
+    {"n": "03", "folder": "03-aws-cost-quick-check", "zip": "aws-cost-quick-check.zip", "duration": "1:42",
+     "title_fr": "Contrôle rapide des coûts AWS", "title_en": "AWS cost quick check",
+     "for_fr": "FinOps · AWS · plateforme", "for_en": "FinOps · AWS · platform",
+     "desc_fr": ("Collez un export Cost Explorer ou CUR, ou une liste de ressources : où part l'argent, ce qui a "
+                 "changé, et une liste classée d'économies à vérifier, avec preuve, niveau de confiance et façon "
+                 "de contrôler. Aucun prix de mémoire."),
+     "desc_en": ("Paste a Cost Explorer or CUR export, or a resource list: where the money goes, what changed, and a "
+                 "ranked list of savings to verify, with evidence, confidence and how to check. No prices from "
+                 "memory.")},
+]
+
 FR = dict(
     lang='fr',
     path='/',
@@ -48,9 +78,32 @@ FR = dict(
     levels_more_h2='Aller plus loin',
     levels_more_p='Trois formations du catalogue appliquent cette chaîne à vos propres services.',
     levels_method='La méthode de conseil',
+    skills_path='/skills-ia/', skills_other_path='/en/free-ai-skills/',
+    skills_nav='Skills IA gratuites',
+    skills_title='Skills IA gratuites pour Claude | Metafive.ai',
+    skills_description=("Des skills Claude gratuites pour les équipes DevOps, SRE, FinOps, cloud et datacenter : "
+                        "une vidéo, des fichiers de test et une checklist sans IA."),
+    skills_kicker='Everyday Skills',
+    skills_h1='Skills IA gratuites',
+    skills_intro=("Une nouvelle skill Claude gratuite tous les quelques jours, pour un problème technique du "
+                  "quotidien. Chacune n'invente rien : elle s'appuie sur ce que vous collez et dit ce qui manque. "
+                  "Chaque skill est livrée avec une vidéo, des fichiers de test fictifs et une checklist pour "
+                  "appliquer la même méthode sans IA."),
+    skills_list_h2='Les skills',
+    skills_get='Télécharger la skill (.zip)', skills_test='Fichiers de test', skills_check='Checklist sans IA',
+    skills_video_note='Vidéos en anglais, voix générée par IA et musique originale.',
+    skills_how_h2='Installer une skill en 3 minutes',
+    skills_how=[('Télécharger', "Ouvrez le dossier de la skill sur GitHub, cliquez sur le fichier .zip puis sur « Download raw file ». Gardez-le zippé."),
+                ('Ajouter à Claude', "Sur claude.ai ou l'application de bureau : Plugins, puis Add, puis Upload plugin, et choisissez le .zip."),
+                ("L'utiliser", "Nouvelle conversation : tapez / et choisissez la skill, collez ou joignez vos fichiers, puis envoyez. Essayez d'abord avec le dossier test/.")],
+    skills_how_note=("Sur un compte professionnel, votre administrateur Claude a peut-être désactivé les skills. "
+                     "Les noms de menus peuvent varier selon la version de l'application."),
+    skills_repo='Toutes les skills sur GitHub (licence MIT)',
+    skills_next="Les prochaines : contrôle d'exposition cloud, plan de maintenance datacenter, plan de test à partir d'une user story, revue de politique IAM…",
     nav=[('/leadership/', 'Leadership'),
      ('/conseil/', 'Conseil'),
      ('/formations/', 'Formations'),
+     ('/skills-ia/', 'Skills IA'),
      ('#references', 'Références'),
      ('#apropos', 'À propos')],
     train_cta='Voir le catalogue détaillé',
@@ -471,9 +524,31 @@ EN = dict(
     levels_more_h2='Going further',
     levels_more_p='Three courses in the catalogue apply this chain to your own services.',
     levels_method='The consulting method',
+    skills_path='/en/free-ai-skills/', skills_other_path='/skills-ia/',
+    skills_nav='Free AI Skills',
+    skills_title='Free AI Skills for Claude | Metafive.ai',
+    skills_description=("Free Claude skills for DevOps, SRE, FinOps, cloud and datacenter teams: each with a video, "
+                        "test files and a no-AI checklist."),
+    skills_kicker='Everyday Skills',
+    skills_h1='Free AI Skills',
+    skills_intro=("A new free Claude skill every few days, for one everyday technical problem. None of them invents "
+                  "anything: each works from what you paste and says what is missing. Every skill comes with a "
+                  "video, fictional test files and a checklist to apply the same method without AI."),
+    skills_list_h2='The skills',
+    skills_get='Download the skill (.zip)', skills_test='Test files', skills_check='No-AI checklist',
+    skills_video_note='Videos use an AI-generated voice and original music.',
+    skills_how_h2='Install a skill in 3 minutes',
+    skills_how=[('Download', 'Open the skill folder on GitHub, click the .zip file, then "Download raw file". Keep it zipped.'),
+                ('Add it to Claude', 'On claude.ai or the desktop app: Plugins, then Add, then Upload plugin, and choose the .zip.'),
+                ('Use it', 'New chat: type / and pick the skill, paste or attach your files, then send. Try the test/ folder first.')],
+    skills_how_note=("On a work account, your Claude admin may have turned skills off. Menu names can change "
+                     "slightly between app versions."),
+    skills_repo='All skills on GitHub (MIT licence)',
+    skills_next='Coming next: cloud exposure check, datacenter maintenance plan, test plan from a user story, IAM policy review…',
     nav=[('/en/leadership/', 'Leadership'),
      ('/en/consulting/', 'Consulting'),
      ('/en/training/', 'Training'),
+     ('/en/free-ai-skills/', 'Free AI Skills'),
      ('#references', 'References'),
      ('#apropos', 'About')],
     train_cta='See the detailed catalogue',
