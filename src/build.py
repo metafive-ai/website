@@ -779,8 +779,8 @@ def skills_page(T):
         cards += (
             f'<li class="skcard" id="skill-{k["n"]}">'
             f'<video class="skcard-video" controls preload="none" playsinline width="720" height="720" '
-            f'poster="/assets/img/skills/{k["folder"]}.jpg" aria-label="{e(title)}">'
-            f'<source src="/assets/video/{k["folder"]}.mp4" type="video/mp4"></video>'
+            f'poster="/assets/img/skills/{k["folder"]}.jpg?v={asset_v("img/skills/" + k["folder"] + ".jpg")}" aria-label="{e(title)}">'
+            f'<source src="/assets/video/{k["folder"]}.mp4?v={asset_v("video/" + k["folder"] + ".mp4")}" type="video/mp4"></video>'
             f'<div class="skcard-body"><p class="skcard-meta">no. {int(k["n"])} · {e(k["for_" + lang])} · {e(k["duration"])}</p>'
             f'<h3><a href="{base}" rel="noopener">{e(title)}</a></h3><p>{e(k["desc_" + lang])}</p>'
             f'<div class="links"><a href="{blob}/{k["zip"]}" rel="noopener">{e(T["skills_get"])}</a>'
