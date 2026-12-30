@@ -25,7 +25,7 @@ Format: 6 to 12 participants from the same organisation, working on your real ca
 - 2026 – Present: Service Level Agreements Architect, Crédit Agricole (CA-GIP). Service commitments for critical products (IaaS, CaaS, PaaS) in a regulated banking environment.
 - 2022 – 2026: Global Director, Platform Engineering & Cloud Operations, The Sandbox · Paris. Global consumer platform, 8M+ users; reporting to the CTO, with Executive Committee exposure.
 - 2018 – 2022: Head of Platform Operations & Cloud Delivery, ]init[ AG · Berlin. Public sector and regulated financial services: NATO, European Patent Office, Stuttgart Stock Exchange.
-- 2008 – 2018: Director, Regional Operations & Platform Delivery, ]init[ AG · Abu Dhabi. e-Government programme: a sovereign Tier-4 platform connecting 50+ ministries, agencies and banks, run 24/7.
+- 2008 – 2018: Director, Regional Operations & Platform Delivery, ]init[ AG · Abu Dhabi. e-Government programme: a sovereign Tier-4 platform delivering 50+ e-services (G2G, G2C, G2B), run 24/7.
 - 1997 – 2008: Director of Information Systems, Qatar Foundation · Doha. National digital services under formal service commitments.
 
 ## Where and how

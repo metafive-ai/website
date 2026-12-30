@@ -380,7 +380,7 @@ FR = dict(
      'Head of Platform Engineering'],
     lead_tl_h3='Parcours',
     lead_tl=[("2026 – aujourd'hui",
-      'Architecte des Engagements',
+      'Architecte des Engagements de service (SLA/OLA)',
       'Crédit Agricole (CA-GIP)',
       'Engagements de service des produits critiques (IaaS, CaaS, PaaS) en environnement bancaire régulé.',
       ['Niveaux de service des produits critiques alignés sur DORA, ITIL 4 et ISO/IEC 20000',
@@ -406,7 +406,7 @@ FR = dict(
      ('2008 – 2018',
       'Director, Regional Operations & Platform Delivery',
       ']init[ AG · Abou Dabi',
-      'Programme e-Government : plateforme souveraine Tier-4 reliant 50+ ministères, agences et banques, opérée '
+      'Programme e-Government : plateforme souveraine Tier-4 portant 50+ e-services (G2G, G2C, G2B), opérée '
       '24/7.',
       ['Directeur de programme de 4 chantiers (Exploitation, SSO, e-Services, Contenus) : 25 ETP et un pool partagé de 30',
        '99,95 % de disponibilité applicative six années consécutives',
@@ -832,7 +832,7 @@ EN = dict(
      ('2008 – 2018',
       'Director, Regional Operations & Platform Delivery',
       ']init[ AG · Abu Dhabi',
-      'e-Government programme: a sovereign Tier-4 platform connecting 50+ ministries, agencies and banks, run '
+      'e-Government programme: a sovereign Tier-4 platform delivering 50+ e-services (G2G, G2C, G2B), run '
       '24/7.',
       ['Programme manager of 4 streams (Operations, SSO, e-Services, Content): 25 FTE and a shared pool of 30',
        '99.95% application-level availability for 6 consecutive years',
